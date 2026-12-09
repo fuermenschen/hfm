@@ -62,20 +62,20 @@ class AppServiceProvider extends ServiceProvider
 
         // Global logging for notifications and mails
         Event::listen(NotificationSending::class, function (NotificationSending $event): void {
-            $notifiable = is_object($event->notifiable) ? get_class($event->notifiable) : gettype($event->notifiable);
+            $notifiable = get_debug_type($event->notifiable);
             Log::info('Notification sending', [
                 'channel' => $event->channel,
-                'notification' => get_class($event->notification),
+                'notification' => $event->notification::class,
                 'notifiable_type' => $notifiable,
                 'notifiable_id' => method_exists($event->notifiable, 'getKey') ? $event->notifiable->getKey() : null,
             ]);
         });
 
         Event::listen(NotificationSent::class, function (NotificationSent $event): void {
-            $notifiable = is_object($event->notifiable) ? get_class($event->notifiable) : gettype($event->notifiable);
+            $notifiable = get_debug_type($event->notifiable);
             Log::info('Notification sent', [
                 'channel' => $event->channel,
-                'notification' => get_class($event->notification),
+                'notification' => $event->notification::class,
                 'notifiable_type' => $notifiable,
                 'notifiable_id' => method_exists($event->notifiable, 'getKey') ? $event->notifiable->getKey() : null,
                 'response' => $event->response ?? null,
@@ -83,10 +83,10 @@ class AppServiceProvider extends ServiceProvider
         });
 
         Event::listen(NotificationFailed::class, function (NotificationFailed $event): void {
-            $notifiable = is_object($event->notifiable) ? get_class($event->notifiable) : gettype($event->notifiable);
+            $notifiable = get_debug_type($event->notifiable);
             Log::error('Notification failed', [
                 'channel' => $event->channel,
-                'notification' => get_class($event->notification),
+                'notification' => $event->notification::class,
                 'notifiable_type' => $notifiable,
                 'notifiable_id' => method_exists($event->notifiable, 'getKey') ? $event->notifiable->getKey() : null,
                 'response' => $event->response ?? null,

@@ -78,7 +78,7 @@ class ContactForm extends Component
 
             Notification::route('mail', $this->email)->notify($notification);
 
-        } catch (Exception $exception) {
+        } catch (Exception) {
 
             Flux::toast(heading: 'Fehler', text: 'Es ist ein Fehler aufgetreten. Bitte versuche es später erneut.', variant: 'danger');
 

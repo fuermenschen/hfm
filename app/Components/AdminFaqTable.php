@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class AdminFaqTable extends AbstractDatatableComponent
 {
+    #[\Override]
     public string $sortField = 'title';
 
     protected function tableView(): string

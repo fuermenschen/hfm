@@ -16,7 +16,7 @@ class GetEventRankingsAction
 
     private const int METERS_PER_ROUND = 50;
 
-    public function __construct(private DonationService $donationService) {}
+    public function __construct(private readonly DonationService $donationService) {}
 
     /**
      * Ranks athletes and groups by donations, rounds, and elevation. Donation

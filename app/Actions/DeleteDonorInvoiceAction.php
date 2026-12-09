@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Cache;
 
 class DeleteDonorInvoiceAction
 {
-    public function __construct(private WeblingInvoiceService $weblingInvoices) {}
+    public function __construct(private readonly WeblingInvoiceService $weblingInvoices) {}
 
     public function __invoke(DonorEventInvoice $invoice): void
     {

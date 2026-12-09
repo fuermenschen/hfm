@@ -22,7 +22,7 @@ class BladeViewUsageProvider implements MemberUsageProvider
     /**
      * @var array<class-string, list<string>>
      */
-    private const METHODS = [
+    private const array METHODS = [
         DonationEvent::class => ['contentInlineMarkdown', 'contentPlainText'],
         EventState::class => ['label'],
         Partner::class => ['logoLightUrl', 'logoDarkUrl'],

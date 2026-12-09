@@ -17,7 +17,7 @@ use ZipArchive;
 
 class DownloadAthleteDocumentArchiveAction
 {
-    public function __construct(private AthleteDocumentService $documents) {}
+    public function __construct(private readonly AthleteDocumentService $documents) {}
 
     /**
      * @param  array<int, int>|null  $externalUserIds
@@ -29,7 +29,7 @@ class DownloadAthleteDocumentArchiveAction
     ): BinaryFileResponse {
         $externalUserIds = $externalUserIds === null
             ? null
-            : array_values(array_unique(array_filter(array_map('intval', $externalUserIds), fn (int $id): bool => $id > 0)));
+            : array_values(array_unique(array_filter(array_map(intval(...), $externalUserIds), fn (int $id): bool => $id > 0)));
 
         $query = AthleteRegistration::query()
             ->where('donation_event_id', $event->id)

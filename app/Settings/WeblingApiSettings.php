@@ -18,9 +18,9 @@ class WeblingApiSettings extends Settings
 
     public int $credit_account_id;
 
-    public ?int $bank_account_id;
+    public ?int $bank_account_id = null;
 
-    public ?int $excess_income_account_id;
+    public ?int $excess_income_account_id = null;
 
     public static function group(): string
     {

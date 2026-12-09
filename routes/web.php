@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Http\Controllers\AdminSessionController;
 use App\Http\Controllers\BecomeAthleteController;
 use App\Http\Controllers\BecomeDonorController;

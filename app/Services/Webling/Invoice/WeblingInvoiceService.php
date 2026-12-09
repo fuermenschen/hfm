@@ -111,9 +111,9 @@ class WeblingInvoiceService
     public function createInvoice(InvoiceCreateData|array $data): Response
     {
         if (is_array($data)) {
-            $data['accounting_period_id'] = $data['accounting_period_id'] ?? $this->settings->accounting_period_id;
-            $data['debit_account_id'] = $data['debit_account_id'] ?? $this->settings->debit_account_id;
-            $data['credit_account_id'] = $data['credit_account_id'] ?? $this->settings->credit_account_id;
+            $data['accounting_period_id'] ??= $this->settings->accounting_period_id;
+            $data['debit_account_id'] ??= $this->settings->debit_account_id;
+            $data['credit_account_id'] ??= $this->settings->credit_account_id;
             $dto = InvoiceCreateData::fromArray($data);
         } else {
             $dto = $data;

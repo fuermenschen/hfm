@@ -14,7 +14,7 @@ use App\Services\DonorInvoiceService;
 
 class CreateDonorInvoiceAction
 {
-    public function __construct(private DonorInvoiceService $donorInvoices) {}
+    public function __construct(private readonly DonorInvoiceService $donorInvoices) {}
 
     public function __invoke(ExternalUser $externalUser, DonationEvent $donationEvent): DonorEventInvoice
     {

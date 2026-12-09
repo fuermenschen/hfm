@@ -95,9 +95,7 @@ class ExternalUser extends Authenticatable
 
     protected function fullName(): Attribute
     {
-        return Attribute::make(get: function (): string {
-            return sprintf('%s %s', $this->first_name, $this->last_name);
-        });
+        return Attribute::make(get: fn (): string => sprintf('%s %s', $this->first_name, $this->last_name));
     }
 
     protected function getPrivacyNameAttribute(): string
@@ -107,9 +105,7 @@ class ExternalUser extends Authenticatable
 
     protected function publicIdString(): Attribute
     {
-        return Attribute::make(get: function (): string {
-            return substr($this->public_id, 0, 3).'-'.substr($this->public_id, 3);
-        });
+        return Attribute::make(get: fn (): string => substr($this->public_id, 0, 3).'-'.substr($this->public_id, 3));
     }
 
     protected function casts(): array

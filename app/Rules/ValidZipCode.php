@@ -9,7 +9,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 
 class ValidZipCode implements ValidationRule
 {
-    public function __construct(private string $countryOfResidence) {}
+    public function __construct(private readonly string $countryOfResidence) {}
 
     /**
      * Validate the given attribute with the given closure.

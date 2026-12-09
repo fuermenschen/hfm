@@ -17,6 +17,7 @@ use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class AdminDonationTable extends AbstractDatatableComponent
 {
+    #[\Override]
     public string $sortField = 'created_at';
 
     #[Url(as: 'anlass', except: '')]

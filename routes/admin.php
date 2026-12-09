@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DonationEventSettingsController;
 use App\Http\Controllers\Admin\DownloadAthleteStoryImageController;

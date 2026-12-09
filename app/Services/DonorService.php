@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class DonorService
 {
-    public function __construct(private DonationEventIdParser $donationEventIdParser) {}
+    public function __construct(private readonly DonationEventIdParser $donationEventIdParser) {}
 
     public function all(): Builder
     {

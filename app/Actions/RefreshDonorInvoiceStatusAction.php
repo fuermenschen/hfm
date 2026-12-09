@@ -18,7 +18,7 @@ use RuntimeException;
 
 class RefreshDonorInvoiceStatusAction
 {
-    public function __construct(private WeblingInvoiceService $weblingInvoices, private WeblingApiSettings $settings) {}
+    public function __construct(private readonly WeblingInvoiceService $weblingInvoices, private readonly WeblingApiSettings $settings) {}
 
     public function __invoke(DonorEventInvoice $invoice): void
     {

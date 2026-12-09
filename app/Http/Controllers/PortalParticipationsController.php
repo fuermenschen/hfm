@@ -50,19 +50,17 @@ class PortalParticipationsController extends Controller
             ->values()
             ->map(function ($registration) use ($athleteShareText, $donationService): array {
                 $eventStarted = $registration->donationEvent->hasStarted();
-                $donations = $registration->donations->map(function (Donation $donation) use ($donationService, $eventStarted): array {
-                    return [
-                        'donor' => sprintf('%s (%s)', $donation->donorExternalUser->privacy_name, $donation->donorExternalUser->public_id_string),
-                        'amountPerRound' => (float) $donation->amount_per_round,
-                        'amountMin' => $donation->amount_min !== null ? (float) $donation->amount_min : null,
-                        'amountMax' => $donation->amount_max !== null ? (float) $donation->amount_max : null,
-                        'amount' => $eventStarted
-                            ? $donationService->calculateActualAmount($donation)
-                            : $donationService->calculateEstimatedAmount($donation),
-                        'comment' => $donation->comment,
-                        'verified' => (bool) $donation->verified,
-                    ];
-                });
+                $donations = $registration->donations->map(fn (Donation $donation): array => [
+                    'donor' => sprintf('%s (%s)', $donation->donorExternalUser->privacy_name, $donation->donorExternalUser->public_id_string),
+                    'amountPerRound' => (float) $donation->amount_per_round,
+                    'amountMin' => $donation->amount_min !== null ? (float) $donation->amount_min : null,
+                    'amountMax' => $donation->amount_max !== null ? (float) $donation->amount_max : null,
+                    'amount' => $eventStarted
+                        ? $donationService->calculateActualAmount($donation)
+                        : $donationService->calculateEstimatedAmount($donation),
+                    'comment' => $donation->comment,
+                    'verified' => (bool) $donation->verified,
+                ]);
                 $confirmedDonations = $donations->where('verified', true);
 
                 return [

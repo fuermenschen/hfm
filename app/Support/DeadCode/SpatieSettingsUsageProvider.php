@@ -22,7 +22,7 @@ class SpatieSettingsUsageProvider implements MemberUsageProvider
     /**
      * @var array<string, true>
      */
-    private const DYNAMIC_STATIC_METHODS = [
+    private const array DYNAMIC_STATIC_METHODS = [
         'group' => true,
         'encrypted' => true,
         'settingsdetails' => true,

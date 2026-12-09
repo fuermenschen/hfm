@@ -16,7 +16,7 @@ use Propaganistas\LaravelPhone\PhoneNumber;
 
 class CreateDonationAction
 {
-    private const ExistingDonationMessage = 'Du unterstützt diese:n Sportler:in für diesen Anlass bereits. Bitte öffne dein Portal, um deine Spenden zu prüfen.';
+    private const string ExistingDonationMessage = 'Du unterstützt diese:n Sportler:in für diesen Anlass bereits. Bitte öffne dein Portal, um deine Spenden zu prüfen.';
 
     /**
      * @param  array{first_name: string, last_name: string, address: string, zip_code: string, city: string, country_of_residence: string, phone_number: string, email: string}|null  $externalUserData

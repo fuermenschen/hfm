@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class DonationFactory extends Factory
 {
+    #[\Override]
     protected $model = Donation::class;
 
     /**

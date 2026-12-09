@@ -15,9 +15,9 @@ use Illuminate\Support\Facades\Schema;
 class HomeController extends Controller
 {
     public function __construct(
-        private PublicDonationEventService $eventService,
-        private GetCurrentEventPublicDataAction $publicDataAction,
-        private AthleteService $athleteService,
+        private readonly PublicDonationEventService $eventService,
+        private readonly GetCurrentEventPublicDataAction $publicDataAction,
+        private readonly AthleteService $athleteService,
     ) {}
 
     public function index(): View

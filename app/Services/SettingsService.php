@@ -59,7 +59,7 @@ class SettingsService
                     $arr = $instance->toArray();
                     $instanceData = $arr;
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $instance = null;
                 $instanceData = null;
             }
@@ -71,7 +71,7 @@ class SettingsService
                     /** @var class-string $class */
                     $group = $class::group();
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $group = null;
             }
 
@@ -81,7 +81,7 @@ class SettingsService
                     $enc = $class::encrypted();
                     $encryptedMap = \is_array($enc) ? array_fill_keys($enc, true) : null;
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $encryptedMap = null;
             }
 
@@ -91,7 +91,7 @@ class SettingsService
                     $descriptions = $class::descriptions();
                     $descriptionsMap = \is_array($descriptions) ? $descriptions : null;
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $descriptionsMap = null;
             }
 
@@ -101,7 +101,7 @@ class SettingsService
                     $titles = $class::titles();
                     $titlesMap = \is_array($titles) ? $titles : null;
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $titlesMap = null;
             }
 
@@ -111,7 +111,7 @@ class SettingsService
                     $rules = $class::rules();
                     $rulesMap = \is_array($rules) ? $rules : null;
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $rulesMap = null;
             }
 
@@ -121,7 +121,7 @@ class SettingsService
                     $options = $class::options();
                     $optionsMap = \is_array($options) ? $options : null;
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $optionsMap = null;
             }
 
@@ -134,7 +134,7 @@ class SettingsService
                         $details['description'] = $d['description'] ?? null;
                     }
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $details = ['title' => null, 'description' => null];
             }
 
@@ -149,7 +149,7 @@ class SettingsService
 
                     $fields[] = $prop;
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $fields = [];
             }
 
@@ -170,7 +170,7 @@ class SettingsService
                             // As a final fallback, attempt array access via toArray() result
                             $value = null;
                         }
-                    } catch (Throwable $e) {
+                    } catch (Throwable) {
                         $value = null;
                     }
                 }
@@ -201,7 +201,7 @@ class SettingsService
                     } else {
                         $type = null;
                     }
-                } catch (Throwable $e) {
+                } catch (Throwable) {
                     $type = null;
                 }
 
@@ -261,7 +261,7 @@ class SettingsService
 
             try {
                 $instance = resolve($class);
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $instance = null;
             }
 
@@ -289,7 +289,7 @@ class SettingsService
 
                     $typeMap[$prop->getName()] = $type;
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 $typeMap = [];
             }
 
@@ -301,7 +301,7 @@ class SettingsService
                 $coerced = $this->coerceValue($typeMap[$name] ?? null, $value);
                 try {
                     $instance->{$name} = $coerced;
-                } catch (Throwable $e) {
+                } catch (Throwable) {
                     // ignore invalid assignments
                 }
             }
@@ -310,7 +310,7 @@ class SettingsService
                 if (\method_exists($instance, 'save')) {
                     $instance->save();
                 }
-            } catch (Throwable $e) {
+            } catch (Throwable) {
                 // ignore persistence problems per class
             }
         }

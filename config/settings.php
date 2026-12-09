@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Settings\EventSettings;
 use App\Settings\InvoiceSettings;
 use App\Settings\WeblingApiSettings;
