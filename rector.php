@@ -7,8 +7,6 @@ use Rector\Config\RectorConfig;
 use Rector\Renaming\Rector\Name\RenameClassRector;
 use Rector\Set\ValueObject\SetList;
 use Rector\TypeDeclaration\Rector\Closure\AddClosureVoidReturnTypeWhereNoReturnRector;
-use Rector\TypeDeclaration\Rector\StmtsAwareInterface\DeclareStrictTypesRector;
-use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
 use Rector\ValueObject\PhpVersion;
 use RectorLaravel\Set\LaravelLevelSetList;
 use RectorLaravel\Set\LaravelSetList;
@@ -24,7 +22,6 @@ return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->skip([
         RenameClassRector::class,
         AddClosureVoidReturnTypeWhereNoReturnRector::class,
-        SafeDeclareStrictTypesRector::class,
         CompactToVariablesRector::class,
         __DIR__.'/vendor/*',
         __DIR__.'/node_modules/*',
@@ -48,13 +45,8 @@ return static function (RectorConfig $rectorConfig): void {
         SetList::CODE_QUALITY,
         SetList::CODING_STYLE,
         SetList::TYPE_DECLARATION,
-        SetList::PHP_84,
-        SetList::EARLY_RETURN,
+        SetList::PHP_VERSION_BASED_SET,
     ]);
 
-    $rectorConfig->rules([
-        DeclareStrictTypesRector::class,
-    ]);
-
-    $rectorConfig->phpVersion(PhpVersion::PHP_84);
+    $rectorConfig->phpVersion(PhpVersion::PHP_85);
 };
