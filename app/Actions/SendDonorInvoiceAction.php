@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Storage;
 
 class SendDonorInvoiceAction
 {
-    public function __construct(private DonorInvoiceService $donorInvoices) {}
+    public function __construct(private readonly DonorInvoiceService $donorInvoices) {}
 
     public function __invoke(DonorEventInvoice $invoice): void
     {

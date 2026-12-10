@@ -12,8 +12,8 @@ use Illuminate\Contracts\View\View;
 class FaqController extends Controller
 {
     public function __construct(
-        private PublicDonationEventService $eventService,
-        private GetCurrentEventPublicDataAction $publicDataAction,
+        private readonly PublicDonationEventService $eventService,
+        private readonly GetCurrentEventPublicDataAction $publicDataAction,
     ) {}
 
     public function index(): View

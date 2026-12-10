@@ -46,6 +46,7 @@ use Symfony\Component\HttpFoundation\Response as HttpResponse;
 class AdminPersonTable extends AbstractDatatableComponent
 {
     #[Url]
+    #[\Override]
     public string $sortField = 'first_name';
 
     #[Locked]

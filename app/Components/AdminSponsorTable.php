@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class AdminSponsorTable extends AbstractDatatableComponent
 {
+    #[\Override]
     public string $sortField = 'name';
 
     protected function tableView(): string

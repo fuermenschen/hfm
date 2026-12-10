@@ -69,7 +69,7 @@ class AdminAssociationDonationInvoiceForm extends Component
 
         try {
             $this->validate();
-        } catch (ValidationException $validationException) {
+        } catch (ValidationException) {
 
             Flux::toast(variant: 'danger', heading: 'Fehler', text: 'Bitte überprüfe deine Eingaben.');
 
@@ -96,7 +96,7 @@ class AdminAssociationDonationInvoiceForm extends Component
                 echo $pdf->output();
             }, $filename, ['Content-Type' => 'application/pdf']);
 
-        } catch (Exception $exception) {
+        } catch (Exception) {
 
             Flux::toast(variant: 'danger', heading: 'Fehler', text: 'Es gab einen Fehler beim Erstellen der Rechnung. Bitte versuche es später erneut.');
 

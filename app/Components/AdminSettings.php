@@ -164,7 +164,7 @@ class AdminSettings extends Component
                 return $decoded;
             }
 
-            return array_map('trim', array_filter(explode(',', $value), fn ($v): bool => $v !== ''));
+            return array_map(trim(...), array_filter(explode(',', $value), fn ($v): bool => $v !== ''));
         }
 
         return $value;

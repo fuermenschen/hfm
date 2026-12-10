@@ -4,7 +4,7 @@ This project uses Laravel 12, Livewire 4, Flux UI, Tailwind CSS 4, Pest 4, and P
 
 ## Prerequisites
 
-- PHP 8.4+
+- PHP 8.5+
 - Node.js 22+
 - Composer
 - npm
@@ -62,7 +62,7 @@ Key options:
 
 Checklist items (prompted interactively for pass/fail): public_pages, faq, registration_guards, mailpit_email, admin_pages, logs. Full list documented in `docs/upgrade-lab-runbook.md`.
 
-This command boots a production-parity runtime baseline for rehearsal work (PHP 8.4, Apache 2.4, MariaDB 10.11.16)
+This command boots a production-parity runtime baseline for rehearsal work (PHP 8.5, Apache 2.4, MariaDB 10.11.16)
 and writes a run report to `storage/upgrade-lab/reports/<run-id>/report.md`.
 
 Upgrade-lab mail is routed to Mailpit so you can inspect login-link emails during checks:

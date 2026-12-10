@@ -16,7 +16,7 @@ use Illuminate\Support\Collection;
 
 class InvoicePaymentSummaryService
 {
-    public function __construct(private DonorInvoiceService $invoices, private DonationService $donations) {}
+    public function __construct(private readonly DonorInvoiceService $invoices, private readonly DonationService $donations) {}
 
     /**
      * @param  Collection<int, Donation>  $donations
@@ -80,7 +80,7 @@ class InvoicePaymentSummaryService
             $equalPartnerIds = $invoice->source_snapshot['allocation_partner_ids'] ?? $eventPartners->pluck('id')->all();
             $equalPartnerIds = array_values(array_unique(array_filter(
                 $equalPartnerIds,
-                fn (mixed $partnerId): bool => is_int($partnerId),
+                is_int(...),
             )));
             $directWeightMultiplier = max(1, count($equalPartnerIds));
             $weights = [];

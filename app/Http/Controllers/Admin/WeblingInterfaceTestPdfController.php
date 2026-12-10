@@ -19,7 +19,7 @@ class WeblingInterfaceTestPdfController extends Controller
 
         try {
             $path = decrypt($encryptedPath);
-        } catch (\Throwable $throwable) {
+        } catch (\Throwable) {
             abort(403);
         }
 

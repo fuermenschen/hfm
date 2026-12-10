@@ -29,7 +29,7 @@ class DownloadEventInvoiceArchiveAction
     {
         $invoiceIds = $invoiceIds === null
             ? null
-            : array_values(array_unique(array_filter(array_map('intval', $invoiceIds), fn (int $id): bool => $id > 0)));
+            : array_values(array_unique(array_filter(array_map(intval(...), $invoiceIds), fn (int $id): bool => $id > 0)));
 
         $query = DonorEventInvoice::query()
             ->where('donation_event_id', $event->id)

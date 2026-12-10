@@ -84,7 +84,7 @@ class MakeDatatableCommand extends Command implements PromptsForMissingInput
             $targetPaths[] = $testPath;
         }
 
-        $existingPaths = array_values(array_filter($targetPaths, fn (string $path): bool => $this->files->exists($path)));
+        $existingPaths = array_values(array_filter($targetPaths, $this->files->exists(...)));
 
         if ($existingPaths !== [] && ! (bool) $this->option('force')) {
             $this->components->error('Some target files already exist. Use --force to overwrite.');
@@ -198,7 +198,7 @@ class MakeDatatableCommand extends Command implements PromptsForMissingInput
 
         $selected = suggest(
             label: 'Which model should back this datatable?',
-            options: array_map('class_basename', $models),
+            options: array_map(class_basename(...), $models),
             placeholder: 'E.g. Donor',
             default: $defaultShort,
             required: true,
@@ -373,7 +373,7 @@ class MakeDatatableCommand extends Command implements PromptsForMissingInput
                 'columns' => $columns,
                 'types' => $types,
             ];
-        } catch (\Throwable $throwable) {
+        } catch (\Throwable) {
             if ($this->isPromptingEnabled()) {
                 warning('Could not inspect database schema. Falling back to minimal defaults.');
             }
@@ -418,7 +418,7 @@ class MakeDatatableCommand extends Command implements PromptsForMissingInput
             return [];
         }
 
-        $parts = array_map(static fn (string $part): string => trim($part), explode(',', $value));
+        $parts = array_map(trim(...), explode(',', $value));
         $parts = array_values(array_filter($parts, static fn (string $part): bool => $part !== ''));
 
         return array_values(array_unique($parts));

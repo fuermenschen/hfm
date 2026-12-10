@@ -13,7 +13,7 @@ use Illuminate\Validation\ValidationException;
 
 class CreateAthleteRegistrationAction
 {
-    private const ExistingRegistrationMessage = 'Du bist für diesen Anlass bereits als Sportler:in angemeldet. Bitte öffne dein Portal, um deine Anmeldung zu prüfen.';
+    private const string ExistingRegistrationMessage = 'Du bist für diesen Anlass bereits als Sportler:in angemeldet. Bitte öffne dein Portal, um deine Anmeldung zu prüfen.';
 
     /**
      * @param  array{first_name: string, last_name: string, address: string, zip_code: string, city: string, country_of_residence: string, phone_number: string, email: string}|null  $externalUserData

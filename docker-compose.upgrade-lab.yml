@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: docker/upgrade-lab/app/Dockerfile
-    image: hfm-upgrade-lab-app:php84-apache24
+    image: hfm-upgrade-lab-app:php85-apache24
     ports:
       - "${UPGRADE_LAB_APP_PORT:-18080}:80"
     environment:

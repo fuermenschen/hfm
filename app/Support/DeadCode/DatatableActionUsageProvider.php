@@ -25,7 +25,7 @@ class DatatableActionUsageProvider implements MemberUsageProvider
     /**
      * @var array<string, true>
      */
-    private const CONTRACT_METHODS = [
+    private const array CONTRACT_METHODS = [
         'key' => true,
         'group' => true,
         'label' => true,

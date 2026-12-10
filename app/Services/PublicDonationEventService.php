@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Date;
 
 class PublicDonationEventService
 {
-    public function __construct(private CurrentDonationEventService $currentEventService) {}
+    public function __construct(private readonly CurrentDonationEventService $currentEventService) {}
 
     public function lifecycle(DonationEvent $event): PublicEventLifecycle
     {

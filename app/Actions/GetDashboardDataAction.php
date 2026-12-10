@@ -355,9 +355,7 @@ class GetDashboardDataAction
         }
 
         /** @var array<int, array{type: string, name: string, created_at: mixed, name2?: string}> $activities */
-        usort($activities, function (array $a, array $b): int {
-            return $a['created_at'] <=> $b['created_at'];
-        });
+        usort($activities, fn (array $a, array $b): int => $a['created_at'] <=> $b['created_at']);
 
         $activities = array_slice($activities, -10);
 

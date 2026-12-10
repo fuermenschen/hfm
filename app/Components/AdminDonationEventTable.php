@@ -10,8 +10,10 @@ use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class AdminDonationEventTable extends AbstractDatatableComponent
 {
+    #[\Override]
     public string $sortField = 'starts_at';
 
+    #[\Override]
     public string $sortDirection = 'desc';
 
     protected function tableView(): string

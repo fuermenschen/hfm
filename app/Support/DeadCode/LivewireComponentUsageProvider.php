@@ -25,7 +25,7 @@ class LivewireComponentUsageProvider implements MemberUsageProvider
     /**
      * @var array<string, true>
      */
-    private const VALIDATION_CALLBACKS = [
+    private const array VALIDATION_CALLBACKS = [
         'rules' => true,
         'messages' => true,
         'validationattributes' => true,

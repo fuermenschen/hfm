@@ -24,6 +24,7 @@ use Symfony\Component\HttpFoundation\Response as HttpResponse;
 class AdminStartNumbers extends AbstractDatatableComponent
 {
     #[Url]
+    #[\Override]
     public string $sortField = 'name';
 
     #[Url(as: 'anlass', except: '')]

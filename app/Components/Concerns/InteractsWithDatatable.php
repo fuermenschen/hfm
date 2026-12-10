@@ -70,7 +70,7 @@ trait InteractsWithDatatable
             return;
         }
 
-        $pageIds = array_map('intval', $pageIds);
+        $pageIds = array_map(intval(...), $pageIds);
         $selected = $this->selectedIds();
         $isEveryPageRowSelected = count(array_intersect($pageIds, $selected)) === count($pageIds);
 
@@ -88,7 +88,7 @@ trait InteractsWithDatatable
      */
     protected function selectedIds(): array
     {
-        return array_values(array_unique(array_map('intval', $this->checkboxValues)));
+        return array_values(array_unique(array_map(intval(...), $this->checkboxValues)));
     }
 
     public function clearSelection(): void

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Http\Controllers\AthleteRegistrationConfirmationController;
 use App\Http\Controllers\DonorRegistrationConfirmationController;
 use App\Http\Controllers\DownloadAthleteStoryImageController;

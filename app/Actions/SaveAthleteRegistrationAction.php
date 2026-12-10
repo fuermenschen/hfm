@@ -8,7 +8,7 @@ use App\Models\AthleteRegistration;
 
 class SaveAthleteRegistrationAction
 {
-    public function __construct(private ConfirmAthleteRegistrationAction $confirmAthleteRegistration) {}
+    public function __construct(private readonly ConfirmAthleteRegistrationAction $confirmAthleteRegistration) {}
 
     /**
      * @param  array{adult:bool, rounds_estimated:int, rounds_done:int, comment:?string, notify_previous_donors:bool, verified:bool}  $data

@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class AthleteRegistrationFactory extends Factory
 {
+    #[\Override]
     protected $model = AthleteRegistration::class;
 
     public function definition(): array

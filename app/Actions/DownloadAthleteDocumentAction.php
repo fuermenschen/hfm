@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class DownloadAthleteDocumentAction
 {
-    public function __construct(private AthleteDocumentService $documents) {}
+    public function __construct(private readonly AthleteDocumentService $documents) {}
 
     public function __invoke(DonationEvent $event, int $externalUserId, AthleteDocumentType $type): StreamedResponse
     {

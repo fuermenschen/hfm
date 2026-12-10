@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Storage;
 
 class SendDonorInvoiceReminderAction
 {
-    public function __construct(private WeblingInvoiceService $weblingInvoices) {}
+    public function __construct(private readonly WeblingInvoiceService $weblingInvoices) {}
 
     public function __invoke(DonorEventInvoice $invoice): void
     {

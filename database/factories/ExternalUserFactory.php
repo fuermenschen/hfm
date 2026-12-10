@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class ExternalUserFactory extends Factory
 {
+    #[\Override]
     protected $model = ExternalUser::class;
 
     public function definition(): array
