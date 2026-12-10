@@ -311,7 +311,7 @@ console.log(
     JSON.stringify(
         {
             api_url: BASE,
-            api_key: `${apiKey.slice(0, 4)}…${apiKey.slice(-4)}`,
+            api_key: apiKey,
             accounting_period_id: period.id,
             debit_account_id: debitId,
             credit_account_id: creditId,
