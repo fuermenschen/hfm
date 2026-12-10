@@ -110,7 +110,7 @@ class WeblingInvoiceService
     public function createInvoice(InvoiceCreateData|array $data): Response
     {
         if (is_array($data)) {
-            $data['accounting_period_id'] = $data['accounting_period_id'] ?? $data['period_id'] ?? $data['periodId'] ?? $this->settings->accounting_period_id;
+            $data['accounting_period_id'] ??= $data['period_id'] ?? $data['periodId'] ?? $this->settings->accounting_period_id;
             $data['debit_account_id'] ??= $this->settings->debit_account_id;
             $data['credit_account_id'] ??= $this->settings->credit_account_id;
             $dto = InvoiceCreateData::fromArray($data);
@@ -251,7 +251,7 @@ class WeblingInvoiceService
     public function periodGroupId(int $periodId): int
     {
         throw_if($periodId < 1, RuntimeException::class, 'Invalid Webling accounting period ID.');
-        $key = 'webling:period-group:'.sha1(rtrim($this->settings->api_url, '/')).':'.$periodId;
+        $key = 'webling:period-group:'.hash('sha256', rtrim($this->settings->api_url, '/')).':'.$periodId;
 
         return (int) Cache::rememberForever($key, function () use ($periodId): int {
             $periods = $this->readEvidenceObjects('period', [$periodId]);
@@ -277,7 +277,7 @@ class WeblingInvoiceService
             return [];
         }
 
-        $prefix = 'webling:account-template:'.sha1(rtrim($this->settings->api_url, '/')).':';
+        $prefix = 'webling:account-template:'.hash('sha256', rtrim($this->settings->api_url, '/')).':';
         $result = [];
         $missing = [];
         foreach ($ids as $id) {
@@ -502,15 +502,7 @@ class WeblingInvoiceService
 
         $matchesAccount = fn (int $actual, int $expected): bool => $actual === $expected
             || (isset($templates[$actual], $templates[$expected]) && $templates[$actual] === $templates[$expected]);
-        $matchesAnyAccount = function (int $actual, array $expectedIds) use ($matchesAccount): bool {
-            foreach ($expectedIds as $expected) {
-                if ($matchesAccount($actual, $expected)) {
-                    return true;
-                }
-            }
-
-            return false;
-        };
+        $matchesAnyAccount = (fn (int $actual, array $expectedIds): bool => array_any($expectedIds, fn ($expected): bool => $matchesAccount($actual, $expected)));
 
         $receivedCents = 0;
         foreach ($entries as $entryId => $entry) {
