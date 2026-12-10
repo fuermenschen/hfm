@@ -27,7 +27,7 @@ describe('live Webling demo contract', function (): void {
         $url = rtrim((string) getenv('WEBLING_LIVE_URL'), '/');
         $key = (string) getenv('WEBLING_LIVE_API_KEY');
         if ($url === '' || $key === '') {
-            $this->markTestSkipped('Set WEBLING_LIVE_URL and WEBLING_LIVE_API_KEY to run live Webling demo tests.');
+            return;
         }
 
         throw_unless(
@@ -229,5 +229,8 @@ describe('live Webling demo contract', function (): void {
             ->and($crossPeriodSettlement['received_cents'])->toBe(2500)
             ->and($crossPeriodSettlement['payment_date'])->toBe($nextPeriodDate)
             ->and($crossPeriodSettlement['excess_cents'])->toBe(0);
-    });
-})->group('live');
+    })->skip(
+        fn (): bool => (string) getenv('WEBLING_LIVE_URL') === '' || (string) getenv('WEBLING_LIVE_API_KEY') === '',
+        'Set WEBLING_LIVE_URL and WEBLING_LIVE_API_KEY to run live Webling demo tests.',
+    )->group('live');
+});
