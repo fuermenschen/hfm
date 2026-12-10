@@ -21,6 +21,11 @@ it('builds payload and posts to debitor using DTO', function (): void {
     ]);
 
     $api = Mockery::mock(WeblingApiService::class);
+    $periodResponse = Mockery::mock(Response::class);
+    $periodResponse->shouldReceive('json')->once()->andReturn([
+        'type' => 'period', 'id' => 321, 'parents' => [800], 'properties' => [],
+    ]);
+    $api->shouldReceive('get')->once()->with('period/321')->andReturn($periodResponse);
     $fakeResponse = Mockery::mock(Response::class);
 
     $api->shouldReceive('post')->once()->withArgs(function (string $path, array $payload): bool {
@@ -29,7 +34,7 @@ it('builds payload and posts to debitor using DTO', function (): void {
             ->and($payload['properties']['date'])->toBe('2025-09-05')
             ->and($payload['properties']['duedate'])->toBe('2025-09-10')
             ->and($payload['properties']['address'])->toBe("John Doe\nStreet 1\n8000 Zurich")
-            ->and($payload['parents'])->toBe([123])
+            ->and($payload['parents'])->toBe([800])
             ->and($payload['links']['revenue'])->toHaveCount(2);
 
         $rev0 = $payload['links']['revenue'][0];
@@ -54,7 +59,6 @@ it('builds payload and posts to debitor using DTO', function (): void {
         date: Carbon::parse('2025-09-05'),
         dueDate: Carbon::parse('2025-09-10'),
         addressLines: ['John Doe', 'Street 1', '8000 Zurich'],
-        periodId: 123,
         invoiceLines: [
             ['amount_cents' => 15000, 'title' => 'Line A'],
             ['amount_cents' => 12000, 'title' => 'Line B'],
@@ -77,11 +81,18 @@ it('accepts array input as well', function (): void {
     ]);
 
     $api = Mockery::mock(WeblingApiService::class);
+    $periodResponse = Mockery::mock(Response::class);
+    $periodResponse->shouldReceive('json')->once()->andReturn([
+        'type' => 'period', 'id' => 1, 'parents' => [800], 'properties' => [],
+    ]);
+    $api->shouldReceive('get')->once()->with('period/1')->andReturn($periodResponse);
     $fakeResponse = Mockery::mock(Response::class);
 
     $api->shouldReceive('post')->once()->withArgs(function (string $path, array $payload): bool {
         expect($path)->toBe('debitor')
-            ->and($payload['properties']['title'])->toBe('T');
+            ->and($payload['properties']['title'])->toBe('T')
+            ->and($payload['parents'])->toBe([800])
+            ->and($payload['links']['revenue'][0]['parents'][0]['parents'])->toBe([1]);
 
         return true;
     })->andReturn($fakeResponse);
@@ -109,6 +120,12 @@ it('uses centrally stored settings by default but allows overrides', function ()
     ]);
 
     $api = Mockery::mock(WeblingApiService::class);
+    $period10 = Mockery::mock(Response::class);
+    $period10->shouldReceive('json')->once()->andReturn(['type' => 'period', 'id' => 10, 'parents' => [800], 'properties' => []]);
+    $period888 = Mockery::mock(Response::class);
+    $period888->shouldReceive('json')->once()->andReturn(['type' => 'period', 'id' => 888, 'parents' => [801], 'properties' => []]);
+    $api->shouldReceive('get')->once()->with('period/10')->andReturn($period10);
+    $api->shouldReceive('get')->once()->with('period/888')->andReturn($period888);
     $fakeResponse = Mockery::mock(Response::class);
 
     $api->shouldReceive('post')->twice()->withArgs(function (string $path, array $payload): bool {
@@ -236,11 +253,15 @@ it('writes a stable marker when creating an invoice for a local invoice', functi
     ]);
 
     $api = Mockery::mock(WeblingApiService::class);
+    $periodResponse = Mockery::mock(Response::class);
+    $periodResponse->shouldReceive('json')->once()->andReturn(['type' => 'period', 'id' => 1, 'parents' => [800], 'properties' => []]);
+    $api->shouldReceive('get')->once()->with('period/1')->andReturn($periodResponse);
     $response = Mockery::mock(Response::class);
     $marker = 'HFM-DONOR-INVOICE:123';
 
     $api->shouldReceive('post')->once()->withArgs(function (string $path, array $payload) use ($marker): bool {
         expect($path)->toBe('debitor')
+            ->and($payload['parents'])->toBe([800])
             ->and($payload['properties']['comment'])->toBe($marker);
 
         return true;
@@ -676,16 +697,179 @@ describe('bank settlement evidence', function (): void {
         $fixture['invoice']['parents'] = $parents;
         $fixture['invoice']['properties']['state'] = $state;
         $fixture['booking']['parents'] = [99];
-        fakeWeblingSettlement($fixture);
+        fakeWeblingSettlement($fixture, [
+            'https://demo.webling.ch/api/1/period/10' => Http::response(['type' => 'period', 'id' => 10, 'parents' => [800], 'properties' => []]),
+        ]);
 
         expect(fn () => app(WeblingInvoiceService::class)->settlementDetails(42, 3, [], 10))
             ->toThrow(RuntimeException::class);
-        Http::assertSentCount(1);
+        Http::assertSentCount(2);
     })->with([
         'missing invoice period' => [null, 'paid'],
         'wrong period' => [[99], 'paid'],
         'wrong period before payment' => [[99], 'open'],
     ]);
+
+    it('derives periodgroup parent from accounting period when creating an invoice without explicit period', function (): void {
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://demo.webling.ch/api/1/period/10' => Http::response([
+                'type' => 'period', 'id' => 10, 'parents' => [800], 'properties' => ['title' => '2026'],
+            ]),
+            'https://demo.webling.ch/api/1/debitor' => function ($request) {
+                $body = $request->data();
+                expect($body['parents'])->toBe([800])
+                    ->and($body['links']['revenue'][0]['parents'][0]['parents'])->toBe([10]);
+
+                return Http::response('1234', 201, ['Content-Type' => 'application/json']);
+            },
+        ]);
+
+        $response = app(WeblingInvoiceService::class)->createInvoice([
+            'title' => 'v310 Invoice',
+            'date' => '2026-06-01',
+            'duedate' => '2026-07-01',
+            'address_lines' => ['Donor'],
+            'invoice_lines' => [['amount_cents' => 1000, 'title' => 'Line']],
+        ]);
+
+        expect($response->json())->toBe(1234);
+        expect(app(WeblingInvoiceService::class)->periodGroupId(10))->toBe(800);
+        Http::assertSentCount(2);
+    });
+
+    it('verifies a v310 cross-period settlement by matching periodgroup and accounttemplates', function (): void {
+        $payment = [
+            'type' => 'entry', 'id' => 20, 'properties' => ['amount' => 100], 'parents' => [30],
+            'links' => ['debit' => [300], 'credit' => [200], 'debitor' => [42]],
+        ];
+        $excess = [
+            'type' => 'entry', 'id' => 21, 'properties' => ['amount' => '10.10'], 'parents' => [30],
+            'links' => ['debit' => [300], 'credit' => [900]],
+        ];
+        $fixture = weblingSettlementFixture();
+        $fixture['invoice']['parents'] = [800];
+        $fixture['invoice']['links']['payment'] = [$payment];
+        $fixture['booking']['parents'] = [11];
+        $fixture['booking']['properties']['date'] = '2027-01-05';
+        $fixture['booking']['children']['entry'] = [20, 21];
+        $fixture['entries'] = [$payment, $excess];
+        fakeWeblingSettlement($fixture, [
+            'https://demo.webling.ch/api/1/period/10' => Http::response(['type' => 'period', 'id' => 10, 'parents' => [800], 'properties' => []]),
+            'https://demo.webling.ch/api/1/period/11' => Http::response(['type' => 'period', 'id' => 11, 'parents' => [800], 'properties' => []]),
+            'https://demo.webling.ch/api/1/account/3,2,300,200' => Http::response([
+                ['type' => 'account', 'id' => 3, 'properties' => [], 'links' => ['accounttemplate' => [7150]]],
+                ['type' => 'account', 'id' => 2, 'properties' => [], 'links' => ['accounttemplate' => [7151]]],
+                ['type' => 'account', 'id' => 300, 'properties' => [], 'links' => ['accounttemplate' => [7150]]],
+                ['type' => 'account', 'id' => 200, 'properties' => [], 'links' => ['accounttemplate' => [7151]]],
+            ]),
+            'https://demo.webling.ch/api/1/account/9,900' => Http::response([
+                ['type' => 'account', 'id' => 9, 'properties' => [], 'links' => ['accounttemplate' => [7146]]],
+                ['type' => 'account', 'id' => 900, 'properties' => [], 'links' => ['accounttemplate' => [7146]]],
+            ]),
+        ]);
+
+        $details = app(WeblingInvoiceService::class)->settlementDetails(42, 3, [9], 10);
+
+        expect($details['payment_verification'])->toBe('verified')
+            ->and($details['received_cents'])->toBe(11010)
+            ->and($details['excess_cents'])->toBe(1010)
+            ->and($details['payment_date'])->toBe('2027-01-05');
+    });
+
+    it('marks cross-period settlement unclear when payment accounttemplate does not match bank template', function (): void {
+        $fixture = weblingSettlementFixture();
+        $fixture['invoice']['parents'] = [800];
+        $fixture['invoice']['links']['payment'][0]['links']['debit'] = [300];
+        $fixture['invoice']['links']['payment'][0]['links']['credit'] = [200];
+        fakeWeblingSettlement($fixture, [
+            'https://demo.webling.ch/api/1/period/10' => Http::response(['type' => 'period', 'id' => 10, 'parents' => [800], 'properties' => []]),
+            'https://demo.webling.ch/api/1/account/3,2,300,200' => Http::response([
+                ['type' => 'account', 'id' => 3, 'properties' => [], 'links' => ['accounttemplate' => [7150]]],
+                ['type' => 'account', 'id' => 2, 'properties' => [], 'links' => ['accounttemplate' => [7151]]],
+                ['type' => 'account', 'id' => 300, 'properties' => [], 'links' => ['accounttemplate' => [9999]]],
+                ['type' => 'account', 'id' => 200, 'properties' => [], 'links' => ['accounttemplate' => [7151]]],
+            ]),
+        ]);
+
+        $details = app(WeblingInvoiceService::class)->settlementDetails(42, 3, [], 10);
+
+        expect($details['payment_verification'])->toBe('unclear')
+            ->and($details['received_cents'])->toBeNull();
+    });
+
+    it('marks cross-period settlement unclear without throwing when an account has no accounttemplate link', function (): void {
+        $fixture = weblingSettlementFixture();
+        $fixture['invoice']['parents'] = [800];
+        $fixture['invoice']['links']['payment'][0]['links']['debit'] = [300];
+        $fixture['invoice']['links']['payment'][0]['links']['credit'] = [200];
+        fakeWeblingSettlement($fixture, [
+            'https://demo.webling.ch/api/1/period/10' => Http::response(['type' => 'period', 'id' => 10, 'parents' => [800], 'properties' => []]),
+            'https://demo.webling.ch/api/1/account/3,2,300,200' => Http::response([
+                ['type' => 'account', 'id' => 3, 'properties' => [], 'links' => ['accounttemplate' => [7150]]],
+                ['type' => 'account', 'id' => 2, 'properties' => [], 'links' => ['accounttemplate' => [7151]]],
+                ['type' => 'account', 'id' => 300, 'properties' => [], 'links' => []],
+                ['type' => 'account', 'id' => 200, 'properties' => [], 'links' => ['accounttemplate' => [7151]]],
+            ]),
+        ]);
+
+        $details = app(WeblingInvoiceService::class)->settlementDetails(42, 3, [], 10);
+
+        expect($details['payment_verification'])->toBe('unclear')
+            ->and($details['received_cents'])->toBeNull();
+    });
+
+    it('verifies a migrated v310 invoice parented to periodgroup with same-period payment and excess', function (): void {
+        $fixture = weblingSettlementFixture();
+        $fixture['invoice']['parents'] = [800];
+        $fixture['booking']['children']['entry'][] = 21;
+        $fixture['entries'][] = [
+            'type' => 'entry', 'id' => 21, 'properties' => ['amount' => '10.10'], 'parents' => [30],
+            'links' => ['debit' => [3], 'credit' => [9]],
+        ];
+        fakeWeblingSettlement($fixture, [
+            'https://demo.webling.ch/api/1/period/10' => Http::response(['type' => 'period', 'id' => 10, 'parents' => [800], 'properties' => []]),
+        ]);
+
+        $details = app(WeblingInvoiceService::class)->settlementDetails(42, 3, [9], 10);
+
+        expect($details['payment_verification'])->toBe('verified')
+            ->and($details['received_cents'])->toBe(11010)
+            ->and($details['excess_cents'])->toBe(1010)
+            ->and($details['payment_date'])->toBe('2026-10-05');
+    });
+
+    it('marks settlement unclear when payment entrygroup parent is the periodgroup instead of an accounting period', function (): void {
+        $fixture = weblingSettlementFixture();
+        $fixture['invoice']['parents'] = [800];
+        $fixture['booking']['parents'] = [800];
+        fakeWeblingSettlement($fixture, [
+            'https://demo.webling.ch/api/1/period/10' => Http::response(['type' => 'period', 'id' => 10, 'parents' => [800], 'properties' => []]),
+        ]);
+
+        $details = app(WeblingInvoiceService::class)->settlementDetails(42, 3, [], 10);
+
+        expect($details['payment_verification'])->toBe('unclear')
+            ->and($details['received_cents'])->toBeNull();
+    });
+
+    it('rejects invoice creation when accounting period ID is not positive', function (): void {
+        WeblingApiSettings::fake([
+            'api_url' => 'https://demo.webling.ch',
+            'api_key' => 'fake-key',
+            'accounting_period_id' => 0,
+            'debit_account_id' => 3,
+            'credit_account_id' => 4,
+        ]);
+
+        expect(fn () => app(WeblingInvoiceService::class)->createInvoice([
+            'title' => 'Invalid period',
+            'date' => '2026-06-01',
+            'duedate' => '2026-07-01',
+            'address_lines' => ['Donor'],
+            'invoice_lines' => [['amount_cents' => 1000, 'title' => 'Line']],
+        ]))->toThrow(RuntimeException::class, 'Invalid Webling accounting period ID');
+    });
 
     it('keeps historical invoice status readable outside the configured accounting period', function (): void {
         $fixture = weblingSettlementFixture();

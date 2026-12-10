@@ -63,6 +63,8 @@ it('creates a marked debitor and caches its PDF from one persisted snapshot', fu
     });
     $webling->shouldReceive('createInvoiceWithMarker')->once()->withArgs(function (int $invoiceId, InvoiceCreateData $data) use ($invoice): bool {
         expect($invoiceId)->toBe($invoice->id)
+            ->and($data->periodGroupId)->toBe(0)
+            ->and($data->accountingPeriodId)->toBe(10)
             ->and($data->invoiceLines)->toHaveCount(1)
             ->and($data->invoiceLines[0]['amount_cents'])->toBe(1000)
             ->and($data->addressLines)->toContain('DE-12345 '.$invoice->externalUser->city);

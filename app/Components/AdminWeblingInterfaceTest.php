@@ -173,7 +173,6 @@ class AdminWeblingInterfaceTest extends Component
                 date: Date::now(),
                 dueDate: $dueDate,
                 addressLines: $addressLines,
-                periodId: $settings->accounting_period_id,
                 invoiceLines: [
                     [
                         'amount_cents' => (int) round((float) $this->testData['amount'] * 100),

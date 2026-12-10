@@ -214,6 +214,7 @@ function fakeRefreshEvidence(DonorEventInvoice $invoice, array $responses = [], 
         'https://demo.webling.ch/api/1/debitor/'.$invoice->webling_debitor_id => Http::response($payloads['invoice']),
         'https://demo.webling.ch/api/1/entrygroup/30' => Http::response($payloads['booking']),
         'https://demo.webling.ch/api/1/entry/'.implode(',', $entryIds) => Http::response($entries),
+        'https://demo.webling.ch/api/1/period/*' => Http::response(['type' => 'period', 'id' => 10, 'parents' => [800], 'properties' => []]),
     ]);
 }
 
