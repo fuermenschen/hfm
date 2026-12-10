@@ -131,6 +131,11 @@
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
+        "policy": {
+            "cooldown": {
+                "period": "24 hours"
+            }
+        },
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true,

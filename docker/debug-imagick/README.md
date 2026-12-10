@@ -14,4 +14,4 @@ Use this image to reproduce black SVG outlines caused by Debian's patched MSVG r
 
 ## Clean Control
 
-`Dockerfile.source-built` builds upstream ImageMagick `6.9.11-60` with PHP 8.4 and Imagick 3.8.1. Use it to compare clean source-built rendering against Debian's packaged build.
+`Dockerfile.source-built` builds upstream ImageMagick `6.9.11-60` with PHP 8.5 and Imagick 3.8.1. Use it to compare clean source-built rendering against Debian's packaged build.

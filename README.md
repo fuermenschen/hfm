@@ -45,7 +45,7 @@ npm run dev
 ## 📦 Dependencies
 
 - **PHP:** 8.5+
-- **Node.js:** 22+
+- **Node.js:** 24 preferred; Node.js 22 unsupported
 
 ## ✅ Quality Checks
 
