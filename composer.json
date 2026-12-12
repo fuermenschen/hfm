@@ -148,7 +148,8 @@
         {
             "name": "flux-pro",
             "type": "composer",
-            "url": "https://composer.fluxui.dev"
+            "url": "https://composer.fluxui.dev",
+            "require-published-time": false
         }
     ]
 }
