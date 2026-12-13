@@ -24,12 +24,12 @@ class InvoiceCreateData
         public Carbon $date,
         public Carbon $dueDate,
         public array $addressLines,
-        public int $periodId,
         public array $invoiceLines,
         public int $accountingPeriodId,
         public int $debitAccountId,
         public int $creditAccountId,
         public ?string $comment = null,
+        public int $periodGroupId = 0,
     ) {}
 
     /**
@@ -62,17 +62,19 @@ class InvoiceCreateData
             ];
         }
 
+        $legacyPeriodId = (int) ($data['period_id'] ?? $data['periodId'] ?? 0);
+
         return new self(
             title: $title,
             date: $date,
             dueDate: $due,
             addressLines: array_values((array) ($data['address_lines'] ?? [])),
-            periodId: (int) ($data['period_id'] ?? $data['periodId'] ?? 0),
             invoiceLines: $invoiceLines,
-            accountingPeriodId: (int) ($data['accounting_period_id'] ?? $data['accountingPeriodId'] ?? $data['period_id'] ?? 0),
+            accountingPeriodId: (int) ($data['accounting_period_id'] ?? $data['accountingPeriodId'] ?? $legacyPeriodId),
             debitAccountId: (int) ($data['debit_account_id'] ?? $data['debitAccountId'] ?? 0),
             creditAccountId: (int) ($data['credit_account_id'] ?? $data['creditAccountId'] ?? 0),
             comment: isset($data['comment']) ? (string) $data['comment'] : null,
+            periodGroupId: (int) ($data['period_group_id'] ?? $data['periodGroupId'] ?? 0),
         );
     }
 
@@ -135,7 +137,7 @@ class InvoiceCreateData
         return [
             'properties' => $properties,
             'parents' => [
-                $this->periodId,
+                $this->periodGroupId,
             ],
             'links' => [
                 'revenue' => $revenue,

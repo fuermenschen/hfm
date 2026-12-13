@@ -92,7 +92,11 @@
             "webcron",
             "unallocated",
             "passwordless",
-            "recaller"
+            "recaller",
+            "periodgroup",
+            "mandant",
+            "req",
+            "accounttemplate"
         ],
         "paths": []
     }
