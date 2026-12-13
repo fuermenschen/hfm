@@ -16,9 +16,12 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
 const BASE = (process.env.WEBLING_BASE_URL || "https://demo1.webling.ch").replace(/\/+$/, "");
+if (!/^https:\/\/demo\d*\.webling\.ch$/.test(BASE)) {
+    throw new Error(`Refusing to use non-demo host: ${BASE}`);
+}
 // Public demo credentials, published by Webling — not a real credential.
-const EMAIL = process.env.WEBLING_DEMO_EMAIL || "demo@webling.ch";
-const PASSWORD = process.env.WEBLING_DEMO_PASSWORD || "webling";
+const EMAIL = "demo@webling.ch";
+const PASSWORD = "webling";
 const KEY_NAME = "hfm-test-api-key";
 // Repo-local, gitignored via /e2e-results/**.
 const SHOTS = fileURLToPath(new URL("../e2e-results/webling-demo-derive/", import.meta.url));
@@ -306,7 +309,7 @@ const creditId = pick(
 
 // --- 5. Persist into WeblingApiSettings -------------------------------------------
 
-// Always printed — the machine-readable result.
+// The generated key belongs to the public demo and is used by opt-in live tests.
 console.log(
     JSON.stringify(
         {
