@@ -245,13 +245,21 @@ class WeblingInvoiceService
     }
 
     /**
+     * Scope persisted cache keys by Webling host so demo and production mappings never collide.
+     */
+    protected function hostCacheScope(): string
+    {
+        return hash('sha256', rtrim($this->settings->api_url, '/'));
+    }
+
+    /**
      * Resolve the Webling periodgroup (Mandant) owning an accounting period.
      * Cached forever per host/period to keep batch refreshes well under Webling's 500 req/min limit.
      */
     public function periodGroupId(int $periodId): int
     {
         throw_if($periodId < 1, RuntimeException::class, 'Invalid Webling accounting period ID.');
-        $key = 'webling:period-group:'.hash('sha256', rtrim($this->settings->api_url, '/')).':'.$periodId;
+        $key = 'webling:period-group:'.$this->hostCacheScope().':'.$periodId;
 
         return (int) Cache::rememberForever($key, function () use ($periodId): int {
             $periods = $this->readEvidenceObjects('period', [$periodId]);
@@ -277,7 +285,7 @@ class WeblingInvoiceService
             return [];
         }
 
-        $prefix = 'webling:account-template:'.hash('sha256', rtrim($this->settings->api_url, '/')).':';
+        $prefix = 'webling:account-template:'.$this->hostCacheScope().':';
         $result = [];
         $missing = [];
         foreach ($ids as $id) {
@@ -346,13 +354,60 @@ class WeblingInvoiceService
             return $result;
         }
 
+        $paymentEvidence = $this->paymentEvidence($payments, $debitorId, $paidCents);
+        if ($paymentEvidence === null) {
+            return $result;
+        }
+
+        $invoiceDebitorId = $this->invoiceEntryDebitorId($payload, $debitorId, $details['total_cents'], $writeoffCents);
+        if ($invoiceDebitorId === null) {
+            return $result;
+        }
+
+        $invoiceUnderPeriodGroup = $invoiceParents !== [$accountingPeriodId];
+        $paymentUsesExpectedAccounts = array_values(array_unique($paymentEvidence['payment_bank_ids'])) === [$bankAccountId]
+            && array_values(array_unique($paymentEvidence['payment_debitor_ids'])) === [$invoiceDebitorId];
+        if (! $invoiceUnderPeriodGroup && ! $paymentUsesExpectedAccounts) {
+            return $result;
+        }
+
+        $inlineTemplates = [];
+        if (! $paymentUsesExpectedAccounts) {
+            $inlineTemplates = $this->paymentAccountTemplates($paymentEvidence['payment_bank_ids'], $paymentEvidence['payment_debitor_ids'], $bankAccountId, $invoiceDebitorId);
+            if ($inlineTemplates === null) {
+                return $result;
+            }
+        }
+
+        $booking = $this->paymentBookingEvidence($paymentEvidence['payment_groups'], count($payments), $accountingPeriodId, $invoiceParents[0], $invoiceUnderPeriodGroup);
+        if ($booking === null) {
+            return $result;
+        }
+
+        $entries = $this->readEvidenceObjects('entry', $booking['entry_ids']);
+        $receivedCents = $this->verifiedReceivedCents($entries, $paymentEvidence, $inlineTemplates, $debitorId, $bankAccountId, $invoiceDebitorId, $excessIncomeAccountIds, $invoiceUnderPeriodGroup);
+        if ($receivedCents === null) {
+            return $result;
+        }
+
+        return array_replace($result, ['payment_verification' => DonorPaymentVerification::Verified->value, 'received_cents' => $receivedCents, 'payment_date' => $booking['date'], 'excess_cents' => $receivedCents - $paidCents]);
+    }
+
+    /**
+     * Parse linked payment entries into per-payment indexes for settlement matching.
+     *
+     * @param  array<array-key, mixed>  $payments
+     * @return array{payment_amounts:array<int,int>,payment_groups:array<int,int>,payment_bank_ids:array<int,int>,payment_debitor_ids:array<int,int>}|null
+     */
+    protected function paymentEvidence(array $payments, int $debitorId, int $paidCents): ?array
+    {
         $paymentAmounts = [];
         $paymentGroups = [];
         $paymentBankIds = [];
         $paymentDebitorIds = [];
         foreach ($payments as $payment) {
             if (! is_array($payment)) {
-                return $result;
+                return null;
             }
 
             $paymentId = $this->objectId($payment['id'] ?? null);
@@ -367,7 +422,7 @@ class WeblingInvoiceService
                 || $this->objectIds($payment['links']['debitor'] ?? null) !== [$debitorId]
                 || $paymentAmount === null || $paymentAmount <= 0 || isset($paymentAmounts[$paymentId])
                 || in_array($parents[0], $paymentGroups, true)) {
-                return $result;
+                return null;
             }
 
             $paymentBankIds[$paymentId] = $debitAccounts[0];
@@ -377,14 +432,29 @@ class WeblingInvoiceService
         }
 
         if (array_sum($paymentAmounts) !== $paidCents) {
-            return $result;
+            return null;
         }
 
+        return [
+            'payment_amounts' => $paymentAmounts,
+            'payment_groups' => $paymentGroups,
+            'payment_bank_ids' => $paymentBankIds,
+            'payment_debitor_ids' => $paymentDebitorIds,
+        ];
+    }
+
+    /**
+     * Resolve the single Debitor account used by revenue and writeoff entries.
+     *
+     * @param  array<string, mixed>  $payload
+     */
+    protected function invoiceEntryDebitorId(array $payload, int $debitorId, int $totalCents, int $writeoffCents): ?int
+    {
         $invoiceDebitorIds = [];
-        foreach (['revenue' => $details['total_cents'], 'writeoff' => $writeoffCents] as $category => $expectedCents) {
+        foreach (['revenue' => $totalCents, 'writeoff' => $writeoffCents] as $category => $expectedCents) {
             $invoiceEntries = $payload['links'][$category] ?? [];
             if (! is_array($invoiceEntries) || ! array_is_list($invoiceEntries)) {
-                return $result;
+                return null;
             }
 
             $sum = 0;
@@ -397,7 +467,7 @@ class WeblingInvoiceService
                 if ($id === null || isset($seenIds[$id]) || $amount === null || $amount <= 0
                     || $entryDebitorAccounts === null || count($entryDebitorAccounts) !== 1
                     || $this->objectIds($invoiceEntry['links']['debitor'] ?? null) !== [$debitorId]) {
-                    return $result;
+                    return null;
                 }
 
                 $invoiceDebitorIds[] = $entryDebitorAccounts[0];
@@ -406,83 +476,95 @@ class WeblingInvoiceService
             }
 
             if ($sum !== $expectedCents) {
-                return $result;
+                return null;
             }
         }
 
         $uniqueInvoiceDebitors = array_values(array_unique($invoiceDebitorIds));
-        if (count($uniqueInvoiceDebitors) !== 1) {
-            return $result;
-        }
 
-        $invoiceDebitorId = $uniqueInvoiceDebitors[0];
-        $invoiceUnderPeriodGroup = $invoiceParents !== [$accountingPeriodId];
-        if (! $invoiceUnderPeriodGroup) {
-            if (array_values(array_unique($paymentBankIds)) !== [$bankAccountId]
-                || array_values(array_unique($paymentDebitorIds)) !== [$invoiceDebitorId]) {
-                return $result;
+        return count($uniqueInvoiceDebitors) === 1 ? $uniqueInvoiceDebitors[0] : null;
+    }
+
+    /**
+     * Match payment bank/Debitor accounts to the frozen verification accounts by accounttemplate.
+     *
+     * @param  array<int, int>  $paymentBankIds
+     * @param  array<int, int>  $paymentDebitorIds
+     * @return array<int, int>|null
+     */
+    protected function paymentAccountTemplates(array $paymentBankIds, array $paymentDebitorIds, int $bankAccountId, int $invoiceDebitorId): ?array
+    {
+        $templates = $this->accountTemplateIds(array_merge([$bankAccountId, $invoiceDebitorId], array_values($paymentBankIds), array_values($paymentDebitorIds)));
+        $bankTemplateId = $templates[$bankAccountId] ?? null;
+        $debitorTemplateId = $templates[$invoiceDebitorId] ?? null;
+        foreach (array_keys($paymentBankIds) as $paymentId) {
+            if ($bankTemplateId === null || $debitorTemplateId === null
+                || ($templates[$paymentBankIds[$paymentId]] ?? null) !== $bankTemplateId
+                || ($templates[$paymentDebitorIds[$paymentId]] ?? null) !== $debitorTemplateId) {
+                return null;
             }
         }
 
-        $needInlineTemplates = $invoiceUnderPeriodGroup && (array_values(array_unique($paymentBankIds)) !== [$bankAccountId]
-            || array_values(array_unique($paymentDebitorIds)) !== [$invoiceDebitorId]);
-        $inlineTemplates = [];
-        if ($needInlineTemplates) {
-            $inlineTemplates = $this->accountTemplateIds(array_merge([$bankAccountId, $invoiceDebitorId], array_values($paymentBankIds), array_values($paymentDebitorIds)));
-            foreach ($payments as $payment) {
-                $pid = (int) $payment['id'];
-                $bankTpl = $inlineTemplates[$bankAccountId] ?? null;
-                $debitorTpl = $inlineTemplates[$invoiceDebitorId] ?? null;
-                if ($bankTpl === null || $debitorTpl === null
-                    || ($inlineTemplates[$paymentBankIds[$pid]] ?? null) !== $bankTpl
-                    || ($inlineTemplates[$paymentDebitorIds[$pid]] ?? null) !== $debitorTpl) {
-                    return $result;
-                }
-            }
-        }
+        return $templates;
+    }
 
+    /**
+     * Validate payment booking groups and derive their entry IDs and latest booking date.
+     *
+     * @param  array<int, int>  $paymentGroups
+     * @return array{entry_ids:list<int>,date:string}|null
+     */
+    protected function paymentBookingEvidence(array $paymentGroups, int $paymentsCount, int $accountingPeriodId, int $invoicePeriodGroupId, bool $invoiceUnderPeriodGroup): ?array
+    {
         $groups = $this->readEvidenceObjects('entrygroup', array_values($paymentGroups));
         $allEntryIds = [];
         $date = '';
-        $expectedGroupId = null;
         foreach ($paymentGroups as $paymentId => $groupId) {
             $group = $groups[$groupId];
             $groupDate = $this->accountingDate($group['properties']['date'] ?? null);
             $entryIds = $this->objectIds($group['children']['entry'] ?? null);
             $groupParents = $this->objectIds($group['parents'] ?? null);
-            if ($groupDate === null || $entryIds === null || count($entryIds) < 1 || count($entryIds) > (count($payments) === 1 ? 2 : 1)
+            if ($groupDate === null || $entryIds === null || count($entryIds) < 1 || count($entryIds) > ($paymentsCount === 1 ? 2 : 1)
                 || ! in_array($paymentId, $entryIds, true)
                 || $groupParents === null || count($groupParents) !== 1) {
-                return $result;
+                return null;
             }
 
-            if ($groupParents[0] !== $accountingPeriodId) {
-                if (! $invoiceUnderPeriodGroup) {
-                    return $result;
-                }
-
-                $expectedGroupId ??= $invoiceParents[0];
-                if ($groupParents[0] === $expectedGroupId || $this->periodGroupId($groupParents[0]) !== $expectedGroupId) {
-                    return $result;
-                }
+            if ($groupParents[0] !== $accountingPeriodId
+                && (! $invoiceUnderPeriodGroup
+                    || $groupParents[0] === $invoicePeriodGroupId
+                    || $this->periodGroupId($groupParents[0]) !== $invoicePeriodGroupId)) {
+                return null;
             }
 
             if (array_intersect($allEntryIds, $entryIds) !== []) {
-                return $result;
+                return null;
             }
 
             $allEntryIds = array_merge($allEntryIds, $entryIds);
             $date = max($date, $groupDate);
         }
 
-        $entries = $this->readEvidenceObjects('entry', $allEntryIds);
+        return ['entry_ids' => $allEntryIds, 'date' => $date];
+    }
+
+    /**
+     * Verify payment and excess entries and return the total received cents.
+     *
+     * @param  array<int, array<string, mixed>>  $entries
+     * @param  array{payment_amounts:array<int,int>,payment_groups:array<int,int>,payment_bank_ids:array<int,int>,payment_debitor_ids:array<int,int>}  $paymentEvidence
+     * @param  array<int, int>  $inlineTemplates
+     * @param  list<int>  $excessIncomeAccountIds
+     */
+    protected function verifiedReceivedCents(array $entries, array $paymentEvidence, array $inlineTemplates, int $debitorId, int $bankAccountId, int $invoiceDebitorId, array $excessIncomeAccountIds, bool $invoiceUnderPeriodGroup): ?int
+    {
         $entryAccountIds = [];
         if ($invoiceUnderPeriodGroup) {
             foreach ($entries as $entry) {
                 $debits = $this->objectIds($entry['links']['debit'] ?? null);
                 $credits = $this->objectIds($entry['links']['credit'] ?? null);
                 if ($debits === null || count($debits) !== 1 || $credits === null || count($credits) !== 1) {
-                    return $result;
+                    return null;
                 }
 
                 if ($debits[0] !== $bankAccountId) {
@@ -506,32 +588,32 @@ class WeblingInvoiceService
 
         $receivedCents = 0;
         foreach ($entries as $entryId => $entry) {
-            $paymentId = isset($paymentAmounts[$entryId]) ? $entryId : array_key_first($paymentAmounts);
-            $groupId = $paymentGroups[$paymentId];
+            $paymentId = isset($paymentEvidence['payment_amounts'][$entryId]) ? $entryId : array_key_first($paymentEvidence['payment_amounts']);
+            $groupId = $paymentEvidence['payment_groups'][$paymentId];
             $amountCents = $this->amountInCents($entry['properties']['amount'] ?? null);
             $debits = $this->objectIds($entry['links']['debit'] ?? null);
             $credits = $this->objectIds($entry['links']['credit'] ?? null);
             if ($amountCents === null || $amountCents <= 0 || $this->objectIds($entry['parents'] ?? null) !== [$groupId]
                 || $debits === null || count($debits) !== 1 || ! $matchesAccount($debits[0], $bankAccountId)
                 || $credits === null || count($credits) !== 1) {
-                return $result;
+                return null;
             }
 
             if ($entryId === $paymentId) {
-                if (! $matchesAccount($credits[0], $invoiceDebitorId) || $amountCents !== $paymentAmounts[$paymentId]
+                if (! $matchesAccount($credits[0], $invoiceDebitorId) || $amountCents !== $paymentEvidence['payment_amounts'][$paymentId]
                     || $this->objectIds($entry['links']['debitor'] ?? null) !== [$debitorId]) {
-                    return $result;
+                    return null;
                 }
             } elseif ($this->objectIds($entry['links']['debitor'] ?? []) !== []
                 || $matchesAccount($credits[0], $bankAccountId) || $matchesAccount($credits[0], $invoiceDebitorId)
                 || ! $matchesAnyAccount($credits[0], $excessIncomeAccountIds)) {
-                return $result;
+                return null;
             }
 
             $receivedCents += $amountCents;
         }
 
-        return array_replace($result, ['payment_verification' => DonorPaymentVerification::Verified->value, 'received_cents' => $receivedCents, 'payment_date' => $date, 'excess_cents' => $receivedCents - $paidCents]);
+        return $receivedCents;
     }
 
     /**
