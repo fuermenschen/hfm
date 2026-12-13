@@ -5,7 +5,7 @@ This project uses Laravel 12, Livewire 4, Flux UI, Tailwind CSS 4, Pest 4, and P
 ## Prerequisites
 
 - PHP 8.5+
-- Node.js 22+
+- Node.js 24 preferred; Node.js 22 unsupported
 - Composer
 - npm
 - SQLite

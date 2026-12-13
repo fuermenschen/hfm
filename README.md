@@ -1,7 +1,8 @@
 [![Deploy](https://github.com/fuermenschen/hfm/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/fuermenschen/hfm/actions/workflows/deploy.yml)
 [![Tests](https://github.com/fuermenschen/hfm/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/fuermenschen/hfm/actions/workflows/tests.yml)
 [![Linter](https://github.com/fuermenschen/hfm/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/fuermenschen/hfm/actions/workflows/lint.yml)
-[![Security Checks](https://github.com/fuermenschen/hfm/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/fuermenschen/hfm/actions/workflows/security.yml)
+[![Composer Audit](https://github.com/fuermenschen/hfm/actions/workflows/composer-audit.yml/badge.svg?branch=main)](https://github.com/fuermenschen/hfm/actions/workflows/composer-audit.yml)
+[![npm Audit](https://github.com/fuermenschen/hfm/actions/workflows/npm-audit.yml/badge.svg?branch=main)](https://github.com/fuermenschen/hfm/actions/workflows/npm-audit.yml)
 
 # Höhenmeter für Menschen
 
@@ -45,7 +46,7 @@ npm run dev
 ## 📦 Dependencies
 
 - **PHP:** 8.5+
-- **Node.js:** 22+
+- **Node.js:** 24 preferred; Node.js 22 unsupported
 
 ## ✅ Quality Checks
 

@@ -126,7 +126,7 @@ class GetPortalDashboardDataAction
             'pendingOwnDonationCount' => (clone $ownDonationsQuery)->where('verified', false)->count(),
             'estimatedOwnAmount' => $this->donationService->calculateEstimatedTotal($ownDonations),
             'currentOwnAmount' => $this->donationService->calculateActualTotal($ownDonations),
-            'eventGroup' => $eventGroup instanceof EventGroup && is_array($eventGroupSummary) ? [
+            'eventGroup' => $eventGroup instanceof EventGroup ? [
                 'name' => $eventGroup->name,
                 'confirmedDonationCount' => $eventGroupSummary['confirmedDonationCount'],
                 'amount' => $eventGroupSummary['amount'],

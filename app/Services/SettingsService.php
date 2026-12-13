@@ -194,7 +194,7 @@ class SettingsService
                     } elseif ($t instanceof \ReflectionIntersectionType) {
                         $typeNames = [];
                         foreach ($t->getTypes() as $sub) {
-                            $typeNames[] = $sub instanceof ReflectionNamedType ? $sub->getName() : (string) $sub;
+                            $typeNames[] = $sub->getName();
                         }
 
                         $type = implode('&', $typeNames);

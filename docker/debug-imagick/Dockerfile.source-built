@@ -1,4 +1,4 @@
-FROM php:8.4.21-cli-bookworm
+FROM php:8.5.13-cli-bookworm
 
 ARG IMAGEMAGICK_VERSION=6.9.11-60
 ARG IMAGICK_VERSION=3.8.1
@@ -40,7 +40,7 @@ RUN pecl install imagick-${IMAGICK_VERSION} \
 
 # Fail build if versions differ
 RUN php -r ' \
-    if (PHP_VERSION !== "8.4.21") exit(1); \
+    if (PHP_VERSION !== "8.5.13") exit(1); \
     if (phpversion("imagick") !== "3.8.1") exit(2); \
     $v = Imagick::getVersion()["versionString"]; \
     if (strpos($v, "ImageMagick 6.9.11-60 Q16") === false) exit(3); \
