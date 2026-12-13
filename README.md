@@ -1,8 +1,7 @@
 [![Deploy](https://github.com/fuermenschen/hfm/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/fuermenschen/hfm/actions/workflows/deploy.yml)
 [![Tests](https://github.com/fuermenschen/hfm/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/fuermenschen/hfm/actions/workflows/tests.yml)
 [![Linter](https://github.com/fuermenschen/hfm/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/fuermenschen/hfm/actions/workflows/lint.yml)
-[![Composer Audit](https://github.com/fuermenschen/hfm/actions/workflows/composer-audit.yml/badge.svg?branch=main)](https://github.com/fuermenschen/hfm/actions/workflows/composer-audit.yml)
-[![npm Audit](https://github.com/fuermenschen/hfm/actions/workflows/npm-audit.yml/badge.svg?branch=main)](https://github.com/fuermenschen/hfm/actions/workflows/npm-audit.yml)
+[![Dependency Audits](https://github.com/fuermenschen/hfm/actions/workflows/dependency-audits.yml/badge.svg?branch=main)](https://github.com/fuermenschen/hfm/actions/workflows/dependency-audits.yml)
 
 # Höhenmeter für Menschen
 

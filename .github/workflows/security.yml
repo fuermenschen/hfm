@@ -1,6 +1,5 @@
-# Lockfile consistency is the only security-checks job that gates merging:
-# it is deterministic per PR and cannot deadlock parallel dependency updates.
-# Advisory audits live in composer-audit.yml and npm-audit.yml (informational).
+# Lockfile consistency is the only dependency check that gates merging.
+# Advisory audits live in dependency-audits.yml and stay informational.
 name: security-checks
 
 on:
@@ -10,6 +9,8 @@ on:
   merge_group:
     branches:
       - main
+    types:
+      - checks_requested
   workflow_dispatch:
 
 permissions:
@@ -17,50 +18,54 @@ permissions:
 
 jobs:
   lockfile-consistency:
-    if: ${{ github.event_name == 'pull_request' }}
+    if: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
+      - name: Prepare lockfile verification environment
+        uses: ./.github/actions/laravel-ci-prepare
+        timeout-minutes: 5
+        with:
+          coverage: "none"
+          install-php-dependencies: "false"
+          install-node-dependencies: "false"
+          bootstrap-laravel: "false"
+          create-sqlite-database: "false"
+
+      - name: Validate Composer files
+        run: composer validate --strict --no-check-publish
+
       - name: Validate lockfile consistency
         run: |
           set -euo pipefail
-          HEAD_SHA="${{ github.event.pull_request.head.sha }}"
-          BASE_SHA="$(git merge-base "${{ github.event.pull_request.base.sha }}" "$HEAD_SHA")"
 
-          dependencies_changed() {
-            local manifest="$1"
-            local filter="$2"
-
-            ! diff --brief \
-              <(git show "$BASE_SHA:$manifest" | jq --sort-keys "$filter") \
-              <(git show "$HEAD_SHA:$manifest" | jq --sort-keys "$filter") \
-              >/dev/null
-          }
-
-          lockfile_unchanged() {
-            git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- "$1"
-          }
-
-          if dependencies_changed package.json '{
-            dependencies: (.dependencies // {}),
-            devDependencies: (.devDependencies // {}),
-            optionalDependencies: (.optionalDependencies // {}),
-            peerDependencies: (.peerDependencies // {})
-          }' && lockfile_unchanged package-lock.json; then
-            echo "package.json dependencies changed without package-lock.json. Please update and commit package-lock.json."
-            exit 1
+          if [ "${{ github.event_name }}" = "merge_group" ]; then
+            BASE_SHA="${{ github.event.merge_group.base_sha }}"
+            HEAD_SHA="${{ github.event.merge_group.head_sha }}"
+          else
+            HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+            BASE_SHA="$(git merge-base "${{ github.event.pull_request.base.sha }}" "$HEAD_SHA")"
           fi
 
-          if dependencies_changed composer.json '{
-            require: (.require // {}),
-            "require-dev": (."require-dev" // {})
-          }' && lockfile_unchanged composer.lock; then
-            echo "composer.json dependencies changed without composer.lock. Please update and commit composer.lock."
-            exit 1
+          CHANGED_FILES="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")"
+
+          file_changed() {
+            printf '%s\n' "$CHANGED_FILES" | grep -qx "$1"
+          }
+
+          if file_changed "package.json" || file_changed "package-lock.json" || file_changed ".npmrc"; then
+            echo "Verifying npm lockfile consistency..."
+            npm ci --dry-run --ignore-scripts --no-audit --no-fund
+          fi
+
+          if file_changed "composer.json" || file_changed "composer.lock"; then
+            echo "Verifying Composer lockfile consistency..."
+            composer install --no-interaction --prefer-dist --dry-run --no-scripts
           fi
 
           echo "Lockfile consistency check passed."
