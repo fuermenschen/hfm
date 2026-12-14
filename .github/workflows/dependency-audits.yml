@@ -49,6 +49,9 @@ jobs:
         run: composer validate --strict --no-check-publish
 
       - name: Audit Composer advisories (fail on medium+ or unrated)
+        env:
+          COMPOSER_AUTH: >-
+            {"http-basic":{"composer.fluxui.dev":{"username":"${{ secrets.FLUX_USERNAME }}","password":"${{ secrets.FLUX_LICENSE_KEY }}"}}}
         run: |
           set -euo pipefail
           composer audit --locked --format=json --no-interaction > composer-audit.json || true
