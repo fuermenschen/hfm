@@ -12,8 +12,8 @@
         "e2e:ai": "npx playwright test --reporter=junit"
     },
     "devDependencies": {
-        "@playwright/test": "^1.65.2",
-        "@prettier/plugin-php": "^0.25.0",
+        "@playwright/test": "^1.66.0",
+        "@prettier/plugin-php": "^0.26.0",
         "@tailwindcss/forms": "^0.5.11",
         "@tailwindcss/typography": "^0.5.20",
         "@tailwindcss/vite": "^4.3.5",
