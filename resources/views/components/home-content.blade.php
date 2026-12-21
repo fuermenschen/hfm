@@ -33,7 +33,7 @@
                 <h1 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
                     {{ $publicEventLifecycle === PublicEventLifecycle::Completed ? 'Rückblick' : $publicDonationEvent->contentValue('home.about_heading', 'Um was geht es?') }}
                 </h1>
-                <div class="prose prose-xl dark:prose-invert mt-6 max-w-none">
+                <div class="prose prose-xl mt-6 max-w-none dark:prose-invert">
                     @if ($publicEventLifecycle === PublicEventLifecycle::Completed)
                         Am {{ $publicDonationEvent->starts_at->translatedFormat('j. F Y') }} hat
                         {{ $publicDonationEvent->title }} in {{ $publicDonationEvent->location_city }} stattgefunden.
@@ -43,7 +43,7 @@
                     @endif
                 </div>
                 <div class="mt-10 max-w-xl text-base leading-7 lg:max-w-none">
-                    <div class="prose dark:prose-invert max-w-none">
+                    <div class="prose max-w-none dark:prose-invert">
                         @unless ($publicEventLifecycle === PublicEventLifecycle::Completed)
                             {!! $publicDonationEvent->contentMarkdown('home.about_body_md') !!}
                         @endunless
@@ -70,7 +70,7 @@
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke-width="1.5"
-                                    class="stroke-hfm-red dark:stroke-hfm-lightred mt-3 w-6 flex-none"
+                                    class="mt-3 w-6 flex-none stroke-hfm-red dark:stroke-hfm-lightred"
                                 >
                                     <path
                                         stroke-linecap="round"
@@ -94,7 +94,7 @@
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke-width="1.5"
-                                    class="stroke-hfm-red dark:stroke-hfm-lightred mt-3 w-6 flex-none"
+                                    class="mt-3 w-6 flex-none stroke-hfm-red dark:stroke-hfm-lightred"
                                 >
                                     <path
                                         stroke-linecap="round"

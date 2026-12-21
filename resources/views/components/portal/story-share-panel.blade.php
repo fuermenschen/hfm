@@ -11,7 +11,7 @@
             <button
                 data-story-variant="{{ $variant }}"
                 type="button"
-                class="focus-visible:outline-hfm-red data-[selected=true]:border-hfm-red overflow-hidden rounded-xl border-2 border-transparent text-left focus-visible:outline-2 focus-visible:outline-offset-2"
+                class="overflow-hidden rounded-xl border-2 border-transparent text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hfm-red data-[selected=true]:border-hfm-red"
             >
                 <div class="relative aspect-[9/16]">
                     <div

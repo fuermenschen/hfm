@@ -12,7 +12,7 @@
             <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                     @if ($displaySteps)
-                        <flux:text size="sm" class="text-hfm-red dark:text-hfm-lightred font-medium">
+                        <flux:text size="sm" class="font-medium text-hfm-red dark:text-hfm-lightred">
                             Schritt {{ $currentDisplayStepNumber }} von {{ count($displaySteps) }}
                         </flux:text>
                     @endif
@@ -101,7 +101,7 @@
             @elseif ($currentStep === 'login-link-sent')
                 <div class="grid min-h-80 place-items-center text-center">
                     <div class="max-w-lg space-y-5">
-                        <div class="bg-hfm-red/10 text-hfm-red dark:bg-hfm-lightred/10 dark:text-hfm-lightred mx-auto flex size-14 items-center justify-center rounded-full">
+                        <div class="mx-auto flex size-14 items-center justify-center rounded-full bg-hfm-red/10 text-hfm-red dark:bg-hfm-lightred/10 dark:text-hfm-lightred">
                             <flux:icon.envelope class="size-8" />
                         </div>
                         <div>
@@ -331,7 +331,7 @@
             @elseif ($currentStep === 'submitted')
                 <div class="grid min-h-80 place-items-center text-center">
                     <div class="max-w-lg space-y-5">
-                        <div class="bg-hfm-red/10 text-hfm-red dark:bg-hfm-lightred/10 dark:text-hfm-lightred mx-auto flex size-14 items-center justify-center rounded-full">
+                        <div class="mx-auto flex size-14 items-center justify-center rounded-full bg-hfm-red/10 text-hfm-red dark:bg-hfm-lightred/10 dark:text-hfm-lightred">
                             <flux:icon.check class="size-8" />
                         </div>
                         <div>

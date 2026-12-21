@@ -2,7 +2,7 @@
 
 <div
     wire:poll.15s
-    class="bg-hfm-white text-hfm-dark dark:bg-hfm-dark dark:text-hfm-white flex h-screen flex-col overflow-hidden px-3 py-4 sm:px-10 sm:py-8"
+    class="flex h-screen flex-col overflow-hidden bg-hfm-white px-3 py-4 text-hfm-dark sm:px-10 sm:py-8 dark:bg-hfm-dark dark:text-hfm-white"
 >
     @if (! ($totals['has_event'] ?? false))
         <div class="flex flex-1 items-center justify-center">

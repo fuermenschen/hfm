@@ -46,7 +46,7 @@
                         </div>
                     @endif
 
-                    <div class="border-hfm-light/40 divide-hfm-light/40 overflow-hidden rounded-xl border bg-white shadow-sm dark:divide-slate-700 dark:border-slate-700 dark:bg-slate-900">
+                    <div class="divide-hfm-light/40 overflow-hidden rounded-xl border border-hfm-light/40 bg-white shadow-sm dark:divide-slate-700 dark:border-slate-700 dark:bg-slate-900">
                         @foreach ($eventDonations as $donation)
                             <details class="group">
                                 <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-4 marker:content-none">
@@ -60,7 +60,7 @@
                                     </div>
                                 </summary>
 
-                                <div class="border-hfm-light/40 space-y-6 border-t p-4 dark:border-slate-700">
+                                <div class="space-y-6 border-t border-hfm-light/40 p-4 dark:border-slate-700">
                                     <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                                         <div>
                                             <dt class="text-sm text-zinc-500 dark:text-zinc-400">Sportart</dt>
@@ -118,8 +118,8 @@
         @endif
 
         @if ($donations->isEmpty())
-            <flux:card class="border-hfm-light/40 rounded-xl bg-white text-center shadow-sm dark:border-slate-700 dark:bg-slate-900">
-                <div class="bg-hfm-light/25 text-hfm-dark dark:text-hfm-light mx-auto flex size-12 items-center justify-center rounded-full dark:bg-slate-800">
+            <flux:card class="rounded-xl border-hfm-light/40 bg-white text-center shadow-sm dark:border-slate-700 dark:bg-slate-900">
+                <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-hfm-light/25 text-hfm-dark dark:bg-slate-800 dark:text-hfm-light">
                     <flux:icon.heart class="size-6" />
                 </div>
                 <flux:heading size="lg" level="2" class="mt-4">Noch keine Spende</flux:heading>

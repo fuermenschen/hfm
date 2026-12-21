@@ -65,7 +65,7 @@
             @forelse (($faqsByGroup[$section['group']] ?? collect())->sortBy('group_sort_order') as $faq)
                 <x-faq-question-answer>
                     <x-slot:question>{{ $faq->title }}</x-slot:question>
-                    <div class="prose prose-sm dark:prose-invert max-w-none">
+                    <div class="prose prose-sm max-w-none dark:prose-invert">
                         {!!
                             Str::markdown((string) $faq->content_md, [
                                 'html_input' => 'strip',

@@ -4,7 +4,7 @@
     <flux:sidebar
         sticky
         collapsible="mobile"
-        class="border-hfm-light/40 bg-hfm-white overflow-x-hidden border-r dark:border-slate-700 dark:bg-slate-900"
+        class="overflow-x-hidden border-r border-hfm-light/40 bg-hfm-white dark:border-slate-700 dark:bg-slate-900"
     >
         <flux:sidebar.header>
             <flux:sidebar.brand
@@ -101,7 +101,7 @@
         <livewire:portal-logout-button />
     </flux:sidebar>
 
-    <flux:main class="from-hfm-light/15 via-hfm-white dark:to-hfm-dark min-h-screen bg-gradient-to-br to-white pb-24 lg:pb-8 dark:from-slate-950 dark:via-slate-900">
+    <flux:main class="min-h-screen bg-gradient-to-br from-hfm-light/15 via-hfm-white to-white pb-24 lg:pb-8 dark:from-slate-950 dark:via-slate-900 dark:to-hfm-dark">
         <div class="mx-auto w-full max-w-6xl">
             <div class="mb-6 flex items-center justify-between lg:hidden">
                 <flux:sidebar.toggle icon="bars-2" inset="left" />
@@ -115,7 +115,7 @@
 
     <nav
         aria-label="Portal-Navigation"
-        class="border-hfm-light/40 bg-hfm-white shadow-hfm-dark/10 fixed inset-x-3 bottom-3 z-10 rounded-xl border p-2 shadow-lg lg:hidden dark:border-slate-700 dark:bg-slate-900"
+        class="fixed inset-x-3 bottom-3 z-10 rounded-xl border border-hfm-light/40 bg-hfm-white p-2 shadow-lg shadow-hfm-dark/10 lg:hidden dark:border-slate-700 dark:bg-slate-900"
     >
         <div class="grid {{ $hasAthleteRegistrations ? 'grid-cols-3' : 'grid-cols-2' }} gap-1">
             <a

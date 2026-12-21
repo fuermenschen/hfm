@@ -12,7 +12,7 @@
         Hast du eine Frage oder ein Anliegen? Melde dich gerne bei uns, wir freuen uns auf deine Nachricht! Du kannst
         uns auch direkt eine E-Mail schreiben an
         <a
-            class="text-hfm-red hover:text-hfm-light underline"
+            class="text-hfm-red underline hover:text-hfm-light"
             href="mailto:{{ config('mail.from.address') }}"
         >{{ config('mail.from.address') }}</a>
         .

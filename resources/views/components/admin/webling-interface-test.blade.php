@@ -89,7 +89,7 @@
         {{-- ============================================================ --}}
     @elseif ($step === 'running')
         <div class="flex flex-col items-center gap-4 py-4">
-            <flux:icon.arrow-path class="text-accent size-8 animate-spin" />
+            <flux:icon.arrow-path class="size-8 animate-spin text-accent" />
             <div class="space-y-1 text-center">
                 <flux:heading size="sm">Schnittstelle wird getestet…</flux:heading>
                 <flux:text class="text-sm text-zinc-500">Debitor und Brief/PDF werden in Webling erstellt. Bitte warten.</flux:text>
@@ -120,7 +120,7 @@
                         href="{{ $pdfOpenUrl }}"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="text-accent inline-flex items-center gap-1.5 text-sm underline underline-offset-2 hover:opacity-80"
+                        class="inline-flex items-center gap-1.5 text-sm text-accent underline underline-offset-2 hover:opacity-80"
                     >
                         <flux:icon.arrow-top-right-on-square class="size-4 shrink-0" />
                         PDF in neuem Tab öffnen (optional)
@@ -207,7 +207,7 @@
                             href="{{ $debitorUrl }}"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="text-accent inline-flex items-center gap-1.5 text-sm break-all underline underline-offset-2 hover:opacity-80"
+                            class="inline-flex items-center gap-1.5 text-sm break-all text-accent underline underline-offset-2 hover:opacity-80"
                         >
                             <flux:icon.arrow-top-right-on-square class="size-4 shrink-0" />
                             {{ $debitorUrl }}
@@ -259,7 +259,7 @@
         {{-- ============================================================ --}}
     @elseif ($step === 'cleanup')
         <div class="flex flex-col items-center gap-4 py-4">
-            <flux:icon.arrow-path class="text-accent size-8 animate-spin" />
+            <flux:icon.arrow-path class="size-8 animate-spin text-accent" />
             <div class="space-y-1 text-center">
                 <flux:heading size="sm">Testdaten werden gelöscht…</flux:heading>
                 <flux:text class="text-sm text-zinc-500">Debitor wird in Webling gelöscht und temporäre Dateien werden bereinigt.</flux:text>

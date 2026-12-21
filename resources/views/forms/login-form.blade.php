@@ -32,7 +32,7 @@
         </form>
     @else
         <div class="mt-6 flex w-96 max-w-full flex-col items-stretch space-y-6 text-center sm:mx-auto">
-            <div class="bg-hfm-red/10 text-hfm-red dark:bg-hfm-lightred/10 dark:text-hfm-lightred mx-auto flex size-14 items-center justify-center rounded-full">
+            <div class="mx-auto flex size-14 items-center justify-center rounded-full bg-hfm-red/10 text-hfm-red dark:bg-hfm-lightred/10 dark:text-hfm-lightred">
                 <flux:icon.envelope class="size-8" />
             </div>
 

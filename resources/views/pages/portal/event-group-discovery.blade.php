@@ -22,7 +22,7 @@
                 ><flux:callout.heading>Dieser Anlass ist beendet</flux:callout.heading
                 ><flux:callout.text>Gruppen sind nur noch als Archiv verfügbar.</flux:callout.text></flux:callout>
         @elseif (! $registration->hasGroupMembership())
-            <flux:card class="border-hfm-light/40 space-y-4 rounded-xl bg-white dark:border-slate-700 dark:bg-slate-900">
+            <flux:card class="space-y-4 rounded-xl border-hfm-light/40 bg-white dark:border-slate-700 dark:bg-slate-900">
                 <flux:heading level="2">Eigene Gruppe gründen</flux:heading>
                 <livewire:portal-event-group-actions
                     :registration-id="$registration->id"
@@ -34,7 +34,7 @@
 
         <div class="grid gap-4 sm:grid-cols-2">
             @forelse ($groups as $group)
-                <flux:card class="border-hfm-light/40 space-y-4 rounded-xl bg-white dark:border-slate-700 dark:bg-slate-900">
+                <flux:card class="space-y-4 rounded-xl border-hfm-light/40 bg-white dark:border-slate-700 dark:bg-slate-900">
                     <div>
                         <flux:heading size="lg" level="2">{{ $group['name'] }}</flux:heading
                         ><flux:text class="mt-1">{{ $group['acceptedCount'] }} bestätigte Mitglieder</flux:text>

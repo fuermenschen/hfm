@@ -38,7 +38,7 @@
                             @if (trim($contentMd) === '')
                                 <flux:text>Noch keine Antwort erfasst.</flux:text>
                             @else
-                                <div class="prose prose-sm dark:prose-invert max-w-none">
+                                <div class="prose prose-sm max-w-none dark:prose-invert">
                                     {!! $this->contentHtml !!}
                                 </div>
                             @endif

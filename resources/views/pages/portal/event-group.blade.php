@@ -51,7 +51,7 @@
         @if ($isAcceptedMember)
             <section class="space-y-4">
                 <flux:heading size="lg" level="2">Spenden deiner Gruppe</flux:heading>
-                <flux:card class="border-hfm-light/40 grid gap-4 rounded-xl bg-white sm:grid-cols-2 dark:border-slate-700 dark:bg-slate-900">
+                <flux:card class="grid gap-4 rounded-xl border-hfm-light/40 bg-white sm:grid-cols-2 dark:border-slate-700 dark:bg-slate-900">
                     <div>
                         <flux:text>Bestätigte Spenden</flux:text>
                         <flux:heading
@@ -100,7 +100,7 @@
                 <flux:heading size="lg" level="2">Mitglieder</flux:heading>
                 <div class="grid gap-4 sm:grid-cols-2">
                     @foreach ($accepted as $member)
-                        <flux:card class="border-hfm-light/40 flex flex-col gap-3 rounded-xl bg-white dark:border-slate-700 dark:bg-slate-900">
+                        <flux:card class="flex flex-col gap-3 rounded-xl border-hfm-light/40 bg-white dark:border-slate-700 dark:bg-slate-900">
                             <div>
                                 <flux:heading level="3">{{ $member->externalUser->privacy_name }} ({{ $member->externalUser->public_id_string }})</flux:heading>
                                 @if ($member->group_membership_role->value === 'admin')
@@ -173,7 +173,7 @@
             <section class="space-y-4">
                 <flux:heading size="lg" level="2">Offene Anfragen ({{ $pending->count() }})</flux:heading>
                 @forelse ($pending as $applicant)
-                    <flux:card class="border-hfm-light/40 flex flex-col gap-3 rounded-xl bg-white sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-slate-900">
+                    <flux:card class="flex flex-col gap-3 rounded-xl border-hfm-light/40 bg-white sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-slate-900">
                         <flux:text>{{ $applicant->externalUser->privacy_name }} ({{ $applicant->externalUser->public_id_string }})</flux:text>
                         <div class="flex gap-2">
                             <livewire:portal-event-group-actions
