@@ -28,5 +28,13 @@
         "tailwindcss": "^4.3.4",
         "vite": "^8.4.1",
         "vite-plugin-image-optimizer": "^2.0.3"
+    },
+    "dependencies": {
+        "deny": "^1.0.2",
+        "fsevents": "^2.3.3",
+        "scripts": "^0.1.0"
+    },
+    "allowScripts": {
+        "fsevents": false
     }
 }
