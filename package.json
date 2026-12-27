@@ -31,7 +31,6 @@
     },
     "dependencies": {
         "deny": "^1.0.2",
-        "fsevents": "^2.3.3",
         "scripts": "^0.1.0"
     },
     "allowScripts": {
