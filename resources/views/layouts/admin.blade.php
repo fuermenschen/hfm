@@ -105,11 +105,11 @@
 @endphp
 
 @section('body')
-    <div class="admin-shell text-hfm-dark dark:text-hfm-white min-h-screen bg-[#eef3f8] dark:bg-[#0d1a2a]">
+    <div class="admin-shell min-h-screen bg-[#eef3f8] text-hfm-dark dark:bg-[#0d1a2a] dark:text-hfm-white">
         <flux:sidebar
             sticky
             collapsible
-            class="dark border-hfm-light/20 bg-hfm-dark text-hfm-white shadow-hfm-dark/20 overflow-x-hidden border-r shadow-xl transition-[width,padding,transform]! duration-200 ease-out"
+            class="dark overflow-x-hidden border-r border-hfm-light/20 bg-hfm-dark text-hfm-white shadow-xl shadow-hfm-dark/20 transition-[width,padding,transform]! duration-200 ease-out"
         >
             <flux:sidebar.header>
                 <flux:sidebar.brand :href="route('admin.dashboard')" aria-label="Höhenmeter für Menschen">
@@ -119,7 +119,7 @@
                             src="{{ Vite::asset('resources/images/logo_dark.svg') }}"
                             alt=""
                         />
-                        <span class="bg-hfm-dark text-hfm-white dark:bg-hfm-white dark:text-hfm-dark hidden size-6 items-center justify-center text-sm font-black in-data-flux-sidebar-collapsed-desktop:flex">
+                        <span class="hidden size-6 items-center justify-center bg-hfm-dark text-sm font-black text-hfm-white in-data-flux-sidebar-collapsed-desktop:flex dark:bg-hfm-white dark:text-hfm-dark">
                             H
                         </span>
                     </x-slot:logo>
@@ -202,7 +202,7 @@
             </flux:dropdown>
         </flux:sidebar>
 
-        <flux:header class="dark border-hfm-light/20 bg-hfm-dark text-hfm-white shadow-hfm-dark/20 border-b shadow-md lg:hidden">
+        <flux:header class="dark border-b border-hfm-light/20 bg-hfm-dark text-hfm-white shadow-md shadow-hfm-dark/20 lg:hidden">
             <flux:sidebar.toggle icon="bars-2" inset="left" />
 
             <flux:spacer />

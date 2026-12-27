@@ -67,7 +67,7 @@
         @if ($publicDonationEvent !== null)
             <a
                 href="#info"
-                class="bg-hfm-red hover:bg-hfm-dark dark:hover:bg-hfm-light rounded-md px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm sm:text-sm"
+                class="rounded-md bg-hfm-red px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-hfm-dark sm:text-sm dark:hover:bg-hfm-light"
             >Mehr dazu</a>
             @if ($canRegister && $publicDonationEvent->donorRegistrationIsOpen())
                 <a href="{{ route('become-donor') }}" class="text-xs leading-6 font-semibold sm:text-sm"
@@ -79,7 +79,7 @@
         @else
             <a
                 href="{{ route('newsletter') }}"
-                class="bg-hfm-red hover:bg-hfm-dark dark:hover:bg-hfm-light rounded-md px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm sm:text-sm"
+                class="rounded-md bg-hfm-red px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-hfm-dark sm:text-sm dark:hover:bg-hfm-light"
             >Newsletter abonnieren</a>
             <a href="{{ route('contact') }}" class="text-xs leading-6 font-semibold sm:text-sm"
                 >Kontakt <span aria-hidden="true">→</span></a>

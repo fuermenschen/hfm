@@ -1,4 +1,4 @@
-<flux:card class="border-hfm-light/40 space-y-8 rounded-xl bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+<flux:card class="space-y-8 rounded-xl border-hfm-light/40 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
     <div>
         <flux:heading size="lg" level="2">Kontaktdaten</flux:heading>
         <flux:text class="mt-1">Diese Angaben verwenden wir für die Kommunikation rund um deine Teilnahme oder Spende.</flux:text>

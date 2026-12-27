@@ -93,7 +93,7 @@
 
     @endif
 
-    <div class="hfm-hero__content text-hfm-dark dark:text-hfm-white absolute right-0 bottom-0 left-0 z-20 px-6 text-inherit portrait:static portrait:mt-4">
+    <div class="hfm-hero__content absolute right-0 bottom-0 left-0 z-20 px-6 text-hfm-dark text-inherit portrait:static portrait:mt-4 dark:text-hfm-white">
         <div class="hfm-hero__inner mx-auto w-full max-w-[min(88vw,70ch)] pt-6 pb-6 text-center sm:pb-10">
             @if (isset($kicker))
                 <p class="hfm-hero__kicker text-[clamp(0.9rem,1.8vw,1.125rem)] font-medium">{{ $kicker }}</p>

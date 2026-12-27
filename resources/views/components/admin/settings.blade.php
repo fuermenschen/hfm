@@ -43,7 +43,7 @@
                         <div class="space-y-1">
                             <div class="flex items-center justify-between gap-3">
                                 <flux:heading size="lg">{{ $classTitle }}</flux:heading>
-                                <flux:text wire:dirty wire:target="{{ $classTargets }}" class="text-accent text-xs"
+                                <flux:text wire:dirty wire:target="{{ $classTargets }}" class="text-xs text-accent"
                                     >Ungespeichert</flux:text>
                             </div>
                             @if (! empty($classDesc))
@@ -68,7 +68,7 @@
                                         <span
                                             wire:dirty
                                             wire:target="values.{{ $fqcn }}.{{ $name }}"
-                                            class="text-accent ml-1 text-xs opacity-70"
+                                            class="ml-1 text-xs text-accent opacity-70"
                                         >(ungespeichert)</span>
                                     </span>
 

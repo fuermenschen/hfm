@@ -41,7 +41,7 @@
                         @foreach ($eventRegistrations as $registration)
                             <flux:card
                                 id="participation-{{ $registration['id'] }}"
-                                class="border-hfm-light/40 space-y-6 rounded-xl bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900"
+                                class="space-y-6 rounded-xl border-hfm-light/40 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900"
                             >
                                 <div>
                                     <flux:heading size="lg" level="2">{{ $registration['event'] }}</flux:heading>
@@ -55,7 +55,7 @@
 
                                     <dl>
                                         <div>
-                                            <dt class="text-hfm-dark dark:text-hfm-light text-sm">
+                                            <dt class="text-sm text-hfm-dark dark:text-hfm-light">
                                                 {{ $registration['eventStarted'] ? 'Spenden (tatsächlich, nur bestätigt)' : 'Spenden (geschätzt, nur bestätigt)' }}
                                             </dt>
                                             <dd class="mt-1 text-2xl font-semibold tabular-nums">
@@ -101,7 +101,7 @@
                                                 <flux:accordion.content>
                                                     <dl class="grid grid-cols-2 gap-2">
                                                         <div class="p-3">
-                                                            <dt class="text-hfm-dark dark:text-hfm-light text-sm">
+                                                            <dt class="text-sm text-hfm-dark dark:text-hfm-light">
                                                                 Geschätzte Runden
                                                             </dt>
                                                             <dd class="mt-1 text-xl font-semibold tabular-nums">
@@ -255,7 +255,7 @@
                                             <flux:accordion.heading>
                                                 Spender:innen ({{ $registration['donationCount'] }})
                                             </flux:accordion.heading>
-                                            <flux:accordion.content class="divide-hfm-light/40 divide-y dark:divide-slate-700">
+                                            <flux:accordion.content class="divide-y divide-hfm-light/40 dark:divide-slate-700">
                                                 @foreach ($registration['donations'] as $donation)
                                                     <div class="space-y-4 py-4 last:pb-0">
                                                         <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
@@ -331,8 +331,8 @@
         @endif
 
         @if ($registrations->isEmpty())
-            <flux:card class="border-hfm-light/40 rounded-xl bg-white text-center shadow-sm dark:border-slate-700 dark:bg-slate-900">
-                <div class="bg-hfm-light/25 text-hfm-dark dark:text-hfm-light mx-auto flex size-12 items-center justify-center rounded-full dark:bg-slate-800">
+            <flux:card class="rounded-xl border-hfm-light/40 bg-white text-center shadow-sm dark:border-slate-700 dark:bg-slate-900">
+                <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-hfm-light/25 text-hfm-dark dark:bg-slate-800 dark:text-hfm-light">
                     <flux:icon.trophy class="size-6" />
                 </div>
                 <flux:heading size="lg" level="2" class="mt-4">Noch keine Teilnahme</flux:heading>

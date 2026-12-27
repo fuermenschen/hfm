@@ -66,7 +66,7 @@
                 <a
                     href="{{ route("admin.dashboard") }}"
                     wire:navigate
-                    class="hover:text-hfm-light text-hfm-dark dark:text-hfm-white grow text-sm leading-6 font-normal"
+                    class="grow text-sm leading-6 font-normal text-hfm-dark hover:text-hfm-light dark:text-hfm-white"
                 >
                     Dashboard
                 </a>
@@ -75,7 +75,7 @@
                 <a
                     href="{{ route("portal.dashboard") }}"
                     wire:navigate
-                    class="hover:text-hfm-light text-hfm-dark dark:text-hfm-white grow text-sm leading-6 font-normal"
+                    class="grow text-sm leading-6 font-normal text-hfm-dark hover:text-hfm-light dark:text-hfm-white"
                 >
                     Portal
                 </a>
@@ -100,7 +100,7 @@
                     @csrf
                     <button
                         type="submit"
-                        class="hover:text-hfm-light text-hfm-dark dark:text-hfm-white flex grow cursor-pointer flex-row space-x-2 text-sm leading-6 font-normal"
+                        class="flex grow cursor-pointer flex-row space-x-2 text-sm leading-6 font-normal text-hfm-dark hover:text-hfm-light dark:text-hfm-white"
                     >
                         Abmelden
                     </button>
@@ -129,14 +129,14 @@
             x-transition:leave="transition ease-in duration-200"
             x-transition:leave-start="translate-x-0"
             x-transition:leave-end="translate-x-full"
-            class="bg-hfm-white dark:bg-hfm-dark fixed inset-y-0 right-0 z-10 w-full overflow-y-auto p-9 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10"
+            class="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-hfm-white p-9 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10 dark:bg-hfm-dark"
         >
             <div class="flex items-center justify-between">
                 <a wire:navigate href="/" class="-m-1.5 p-1.5">
                     <span class="sr-only">Höhenmeter für Menschen</span>
                     <x-logo class="h-10" alt="" />
                 </a>
-                <button @click="open = false" type="button" class="text-hfm-dark dark:text-hfm-light m-2.5 rounded-md">
+                <button @click="open = false" type="button" class="m-2.5 rounded-md text-hfm-dark dark:text-hfm-light">
                     <!-- TODO: check positions of buttons -->
                     <span class="sr-only">Menü schliessen</span>
                     <svg
@@ -172,7 +172,7 @@
                             <a
                                 href="{{ route('association') }}"
                                 wire:navigate
-                                class="hover:text-hfm-light text-hfm-dark dark:text-hfm-white -mx-3 block rounded-lg px-3 py-2 text-base leading-7 font-medium"
+                                class="-mx-3 block rounded-lg px-3 py-2 text-base leading-7 font-medium text-hfm-dark hover:text-hfm-light dark:text-hfm-white"
                             >
                                 Vereinsmitglied werden
                             </a>
@@ -181,7 +181,7 @@
                             <a
                                 href="{{ route("admin.dashboard") }}"
                                 wire:navigate
-                                class="hover:text-hfm-light text-hfm-dark dark:text-hfm-white -mx-3 block rounded-lg px-3 py-2 text-base leading-7 font-medium"
+                                class="-mx-3 block rounded-lg px-3 py-2 text-base leading-7 font-medium text-hfm-dark hover:text-hfm-light dark:text-hfm-white"
                             >
                                 Dashboard
                             </a>
@@ -190,7 +190,7 @@
                             <a
                                 href="{{ route("portal.dashboard") }}"
                                 wire:navigate
-                                class="hover:text-hfm-light text-hfm-dark dark:text-hfm-white -mx-3 block rounded-lg px-3 py-2 text-base leading-7 font-medium"
+                                class="-mx-3 block rounded-lg px-3 py-2 text-base leading-7 font-medium text-hfm-dark hover:text-hfm-light dark:text-hfm-white"
                             >
                                 Portal
                             </a>
@@ -200,7 +200,7 @@
                         <a
                             href="{{ route("login") }}"
                             wire:navigate
-                            class="hover:text-hfm-light text-hfm-dark dark:text-hfm-white -mx-3 mt-8 flex flex-row rounded-lg px-3 py-2 text-base leading-7 font-medium"
+                            class="-mx-3 mt-8 flex flex-row rounded-lg px-3 py-2 text-base leading-7 font-medium text-hfm-dark hover:text-hfm-light dark:text-hfm-white"
                         >
                             <span>Anmelden</span>
                         </a>
@@ -213,7 +213,7 @@
                             @csrf
                             <button
                                 type="submit"
-                                class="hover:text-hfm-light text-hfm-dark dark:text-hfm-white -mx-3 mt-8 flex cursor-pointer flex-row rounded-lg px-3 py-2 text-base leading-7 font-medium"
+                                class="-mx-3 mt-8 flex cursor-pointer flex-row rounded-lg px-3 py-2 text-base leading-7 font-medium text-hfm-dark hover:text-hfm-light dark:text-hfm-white"
                             >
                                 Abmelden
                             </button>

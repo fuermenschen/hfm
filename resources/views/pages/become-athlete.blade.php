@@ -25,16 +25,16 @@
         <x-page-subtitle> Anmeldeformular </x-page-subtitle>
 
         @auth('web')
-            <div class="border-hfm-red/40 bg-hfm-red/10 mt-6 mb-9 rounded-lg border px-9 py-6">
-                <p class="text-hfm-red font-semibold">Du bist als Admin angemeldet.</p>
+            <div class="mt-6 mb-9 rounded-lg border border-hfm-red/40 bg-hfm-red/10 px-9 py-6">
+                <p class="font-semibold text-hfm-red">Du bist als Admin angemeldet.</p>
                 <p class="mt-1">
                     Bitte logge dich aus oder öffne einen privaten Browser-Tab, um das Formular zu sehen.
                 </p>
             </div>
         @else
             @if ($currentAthleteRegistration ?? null)
-                <div class="border-hfm-red/40 bg-hfm-red/10 mt-6 mb-9 rounded-lg border px-9 py-6">
-                    <p class="text-hfm-red font-semibold">
+                <div class="mt-6 mb-9 rounded-lg border border-hfm-red/40 bg-hfm-red/10 px-9 py-6">
+                    <p class="font-semibold text-hfm-red">
                         Du bist für diesen Anlass bereits als Sportler:in angemeldet.
                     </p>
                     <p class="mt-1">
