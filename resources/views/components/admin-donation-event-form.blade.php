@@ -437,7 +437,7 @@
 
     <div class="sticky bottom-0 z-20 flex items-center gap-3 border-t border-zinc-200 bg-white/95 px-4 py-3 shadow-lg backdrop-blur dark:border-zinc-700 dark:bg-zinc-900/95">
         <div x-cloak x-show="$wire.$dirty() || $wire.hasUnsavedChanges" class="space-y-1.5">
-            <flux:text class="text-accent text-sm">Ungespeicherte Änderungen</flux:text>
+            <flux:text class="text-sm text-accent">Ungespeicherte Änderungen</flux:text>
             <div class="flex flex-wrap gap-1.5">
                 @foreach ($dirtyEventFields as $property => $label)
                     <flux:badge size="sm" x-cloak x-show="$wire.$dirty(@js($property))">{{ $label }}</flux:badge>
