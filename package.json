@@ -12,10 +12,10 @@
         "e2e:ai": "npx playwright test --reporter=junit"
     },
     "devDependencies": {
-        "@playwright/test": "^1.65.2",
-        "@prettier/plugin-php": "^0.25.0",
+        "@playwright/test": "^1.66.1",
+        "@prettier/plugin-php": "^0.26.0",
         "@tailwindcss/forms": "^0.5.11",
-        "@tailwindcss/typography": "^0.5.4",
+        "@tailwindcss/typography": "^0.5.20",
         "@tailwindcss/vite": "^4.3.5",
         "dotenv": "^18.0.10",
         "laravel-vite-plugin": "^3.2.1",
@@ -27,7 +27,7 @@
         "svgo": "^3.0.3",
         "tailwindcss": "^4.3.4",
         "vite": "^8.4.1",
-        "vite-plugin-image-optimizer": "^2.0.1"
+        "vite-plugin-image-optimizer": "^2.0.3"
     },
     "dependencies": {
         "deny": "^1.0.2",
