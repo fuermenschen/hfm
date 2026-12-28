@@ -119,7 +119,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}" />
 </head>
 
-<body class="bg-hfm-white dark:bg-hfm-dark text-hfm-dark dark:text-hfm-white h-full w-full">
+<body class="h-full w-full bg-hfm-white text-hfm-dark dark:bg-hfm-dark dark:text-hfm-white">
     @yield('body')
     @persist('toast')
         <flux:toast />

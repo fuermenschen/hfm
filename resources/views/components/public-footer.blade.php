@@ -7,35 +7,35 @@
             <a
                 href="{{ route('contact') }}"
                 wire:navigate.hover
-                class="hover:text-hfm-light text-hfm-dark dark:text-hfm-white text-sm"
+                class="text-sm text-hfm-dark hover:text-hfm-light dark:text-hfm-white"
             >
                 Kontakt
             </a>
             <a
                 href="{{ route('impressum') }}"
                 wire:navigate.hover
-                class="hover:text-hfm-light text-hfm-dark dark:text-hfm-white text-sm"
+                class="text-sm text-hfm-dark hover:text-hfm-light dark:text-hfm-white"
             >
                 Impressum
             </a>
             <a
                 href="{{ route('privacy') }}"
                 wire:navigate.hover
-                class="hover:text-hfm-light text-hfm-dark dark:text-hfm-white text-sm"
+                class="text-sm text-hfm-dark hover:text-hfm-light dark:text-hfm-white"
             >
                 Datenschutz
             </a>
             <a
                 href="{{ route('association') }}"
                 wire:navigate.hover
-                class="hover:text-hfm-light text-hfm-dark dark:text-hfm-white text-sm"
+                class="text-sm text-hfm-dark hover:text-hfm-light dark:text-hfm-white"
             >
                 Verein
             </a>
             <a
                 href="{{ route('newsletter') }}"
                 wire:navigate.hover
-                class="hover:text-hfm-light text-hfm-dark dark:text-hfm-white text-sm"
+                class="text-sm text-hfm-dark hover:text-hfm-light dark:text-hfm-white"
             >
                 Newsletter
             </a>
